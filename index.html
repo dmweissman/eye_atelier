@@ -702,21 +702,68 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }
 
 /* ================================================================
-   SEASONAL — WINTER / HOLIDAY ACCENTS (homepage only)
-   Added for the winter/holiday refresh. To revert in January,
-   delete this entire block, plus the four HTML snippets in the body
-   marked "SEASONAL: WINTER/HOLIDAY ACCENT — remove in January".
+   SEASONAL — DECEMBER HOLIDAY TAKEOVER (homepage only)
+   To revert in January:
+   1. Delete this entire CSS block.
+   2. In the body, delete the "WINTER HERO TAKEOVER" section.
+   3. Remove the HTML comment wrapper around the "ORIGINAL HERO,
+      PRESERVED FOR JANUARY RESTORE" section right above it so that
+      hero renders again (keep the markup inside, delete only the
+      <!-- and --> lines around it).
+   4. Remove class="winter-takeover" from <body>.
+   5. Delete the two remaining HTML snippets marked
+      "SEASONAL: WINTER/HOLIDAY ACCENT — remove in January"
+      (the storefront corner spray and the footer flourish).
    ================================================================ */
 :root {
   --winter-green: #3f5945;
+  --winter-green-dark: #87ab91;
   --winter-gold: #b9935c;
   --winter-flock: #fdf8ee;
   --winter-glow: rgba(252, 244, 222, 0.55);
+  --winter-ink: #14130f;
+  --winter-cream: #f3ead9;
 }
-.winter-garland { display: flex; align-items: center; justify-content: center; padding: 18px 0; background: var(--bg); }
-.winter-garland svg { width: clamp(160px, 20vw, 230px); height: auto; display: block; }
+
+/* -- Site-wide gilding: re-tints numerals, drop-caps, icons, quote
+      marks and link hovers that already use --accent / --rule -- */
+body.winter-takeover { --rule: rgba(185,147,92,0.38); --accent: var(--winter-gold); }
+
+/* -- Nav + mobile menu: dark, gold-trimmed, to match the new hero -- */
+body.winter-takeover .nav { background: rgba(13,12,10,0.88); border-bottom-color: rgba(185,147,92,0.3); }
+body.winter-takeover .nav-links a,
+body.winter-takeover .nav-phone,
+body.winter-takeover .wordmark,
+body.winter-takeover .nav-burger,
+body.winter-takeover .social-icons a { color: var(--winter-cream); }
+body.winter-takeover .wordmark { background: rgba(243,234,217,0.07) !important; }
+body.winter-takeover .nav-phone:hover { color: var(--winter-gold); }
+body.winter-takeover .nav-cta { border-color: #cdae74; color: var(--winter-cream); }
+body.winter-takeover .nav-cta:hover { background: #cdae74; color: var(--winter-ink); }
+body.winter-takeover .mobile-menu { background: var(--winter-ink); }
+body.winter-takeover .mobile-menu .mm-links a { color: var(--winter-cream); border-bottom-color: rgba(243,234,217,0.14); }
+body.winter-takeover .mobile-menu .mm-contact { border-top-color: rgba(243,234,217,0.14); }
+body.winter-takeover .mobile-menu .mm-contact a,
+body.winter-takeover .mobile-menu .mm-contact small,
+body.winter-takeover .mobile-menu .social-icons a { color: var(--winter-cream); }
+
+/* -- Footer: dark bookend to match the hero -- */
+body.winter-takeover footer { background: var(--winter-ink); border-top-color: rgba(185,147,92,0.25); }
+body.winter-takeover .foot-col a,
+body.winter-takeover .foot-mark,
+body.winter-takeover .foot-mark small,
+body.winter-takeover .foot-bottom { color: var(--winter-cream); }
+body.winter-takeover .foot-col h5 { color: rgba(243,234,217,0.55); }
+body.winter-takeover .foot-bottom { border-top-color: rgba(243,234,217,0.14); }
+body.winter-takeover footer .foot-flourish { --winter-green: var(--winter-green-dark); }
+
+/* -- A quiet seam where the dark hero/video hand off to the cream body -- */
+body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
+
 .foot-flourish { display: flex; align-items: center; margin: 14px 0 20px; }
 .foot-flourish svg { width: clamp(110px, 12vw, 150px); height: auto; }
+
+/* -- "Pay a Visit": warm glow + storefront corner spray -- */
 .visit-wrap { position: relative; overflow: hidden; }
 .visit-wrap::before {
   content: "";
@@ -728,22 +775,44 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 .visit-wrap > .wrap { position: relative; z-index: 1; }
 .winter-corner-spray { position: absolute; top: -8px; z-index: 2; pointer-events: none; }
 .winter-corner-spray svg { width: clamp(72px, 9vw, 112px); height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3)); }
-.hero-image .winter-corner-spray { right: -8px; }
-.hero-image .winter-corner-spray svg { transform: scaleX(-1); }
 .visit-map .winter-corner-spray { left: -8px; }
+
+/* -- Winter Hero (December takeover) -- */
+.winter-hero { position: relative; min-height: 88vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.winter-hero-media { position: absolute; inset: 0; z-index: 0; }
+.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.5); }
+.winter-hero-veil { position: absolute; inset: 0; background: linear-gradient(185deg, rgba(10,9,7,0.74) 0%, rgba(14,18,15,0.82) 55%, rgba(8,7,6,0.93) 100%); }
+.winter-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 28%, rgba(252,229,170,0.22) 0%, transparent 62%); }
+.winter-hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(70px,10vw,120px); text-align: center; color: var(--winter-cream); }
+.winter-hero-edition { font-family:'Jost',sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(243,234,217,0.55); margin-bottom: 30px; line-height: 1.8; }
+.winter-hero-ornament { --winter-green: var(--winter-green-dark); margin: 0 auto 26px; width: clamp(170px,22vw,250px); }
+.winter-hero-ornament svg { width: 100%; height: auto; display: block; }
+.winter-hero-eyebrow { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-gold); margin: 0 0 22px; }
+.winter-hero-title { font-family:'Bodoni Moda',serif; font-weight: 400; font-size: clamp(42px, 6.6vw, 94px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 0 26px; }
+.winter-hero-title em { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; color: var(--winter-gold); }
+.winter-hero-sub { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,20px); line-height: 1.6; color: rgba(243,234,217,0.82); max-width: 48ch; margin: 0 auto clamp(38px,5vw,54px); }
+.winter-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.winter-hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 17px 38px; background: var(--winter-gold); color: var(--winter-ink); border: 1px solid var(--winter-gold); border-radius: 999px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.25s ease, color 0.25s ease; }
+.winter-hero-cta:hover { background: transparent; color: var(--winter-gold); }
+.winter-hero-link { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(243,234,217,0.72); border-bottom: 1px solid rgba(243,234,217,0.3); padding-bottom: 3px; transition: color 0.2s ease, border-color 0.2s ease; }
+.winter-hero-link:hover { color: var(--winter-cream); border-color: var(--winter-cream); }
+
 @media (max-width: 960px) {
-  .winter-garland { padding: 13px 0; }
-  .winter-garland svg { width: clamp(140px, 40vw, 190px); }
   .foot-flourish svg { width: clamp(96px, 28vw, 118px); }
   .foot-flourish { margin: 10px 0 16px; }
   .winter-corner-spray svg { width: clamp(58px, 20vw, 82px); }
+  .winter-hero { min-height: 80vh; }
+  .winter-hero-inner { padding: 78px var(--pad) 56px; }
+  .winter-hero-ornament { width: clamp(130px, 46vw, 190px); margin-bottom: 20px; }
 }
 /* ================================================================
-   END SEASONAL — WINTER / HOLIDAY ACCENTS
+   END SEASONAL — DECEMBER HOLIDAY TAKEOVER
    ================================================================ */
 </style>
 </head>
-<body>
+<!-- SEASONAL: body carries class="winter-takeover" for the December
+     holiday takeover — remove the class in January -->
+<body class="winter-takeover">
 
 <!-- NAV -->
 <nav class="nav">
@@ -789,77 +858,12 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   </div>
 </div>
 
-<!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
-<div class="winter-garland" aria-hidden="true">
-  <svg viewBox="0 0 220 44" fill="none">
-    <g>
-      <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
-        <path d="M4 18 H30"/>
-        <path d="M9 18 L14 10"/>
-        <path d="M9 18 L13 25"/>
-        <path d="M14 18 L19 11"/>
-        <path d="M14 18 L18 24"/>
-        <path d="M19 18 L23 12"/>
-        <path d="M19 18 L22 23"/>
-        <path d="M24 18 L27 13"/>
-        <path d="M24 18 L26 22"/>
-      </g>
-      <g fill="var(--winter-flock)" opacity="0.9">
-        <circle cx="14" cy="10" r="1.3"/>
-        <circle cx="19" cy="11" r="1.1"/>
-        <circle cx="23" cy="12" r="1"/>
-        <circle cx="27" cy="13" r="0.9"/>
-      </g>
-      <g stroke="var(--winter-gold)" stroke-width="0.9">
-        <path d="M26 22 L26 30"/>
-        <path d="M22 23 L22 29"/>
-      </g>
-      <g fill="var(--winter-gold)">
-        <circle cx="26" cy="33" r="2.3"/>
-        <circle cx="22" cy="31" r="1.7"/>
-      </g>
-      <g fill="var(--winter-flock)" opacity="0.7">
-        <circle cx="25.2" cy="32.2" r="0.6"/>
-        <circle cx="21.3" cy="30.3" r="0.5"/>
-      </g>
-    </g>
-    <path d="M110 5 L115 16 L126 19 L115 22 L110 33 L105 22 L94 19 L105 16 Z" fill="var(--winter-gold)" opacity="0.95"/>
-    <g transform="translate(220,0) scale(-1,1)">
-      <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
-        <path d="M4 18 H30"/>
-        <path d="M9 18 L14 10"/>
-        <path d="M9 18 L13 25"/>
-        <path d="M14 18 L19 11"/>
-        <path d="M14 18 L18 24"/>
-        <path d="M19 18 L23 12"/>
-        <path d="M19 18 L22 23"/>
-        <path d="M24 18 L27 13"/>
-        <path d="M24 18 L26 22"/>
-      </g>
-      <g fill="var(--winter-flock)" opacity="0.9">
-        <circle cx="14" cy="10" r="1.3"/>
-        <circle cx="19" cy="11" r="1.1"/>
-        <circle cx="23" cy="12" r="1"/>
-        <circle cx="27" cy="13" r="0.9"/>
-      </g>
-      <g stroke="var(--winter-gold)" stroke-width="0.9">
-        <path d="M26 22 L26 30"/>
-        <path d="M22 23 L22 29"/>
-      </g>
-      <g fill="var(--winter-gold)">
-        <circle cx="26" cy="33" r="2.3"/>
-        <circle cx="22" cy="31" r="1.7"/>
-      </g>
-      <g fill="var(--winter-flock)" opacity="0.7">
-        <circle cx="25.2" cy="32.2" r="0.6"/>
-        <circle cx="21.3" cy="30.3" r="0.5"/>
-      </g>
-    </g>
-  </svg>
-</div>
-<!-- /SEASONAL -->
-
-<!-- HERO -->
+<!-- SEASONAL: ORIGINAL HERO, PRESERVED FOR JANUARY RESTORE.
+     This single HTML comment wraps the entire original hero section.
+     To restore in January: (1) delete the "WINTER HERO TAKEOVER"
+     section below in its entirety, (2) delete ONLY this comment's
+     opening line above and its "END ORIGINAL HERO" closing line
+     below — keep every line in between exactly as-is.
 <section class="hero" id="top">
   <div class="hero-edition">
     Vol. I &nbsp;·&nbsp; No. 01<br>
@@ -885,59 +889,97 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="tag">The Salon</div>
       <img src="store-counter.jpeg" alt="Eye Atelier luxury optical boutique interior in Old Bridge, NJ — designer eyewear displays along a backlit wall" loading="lazy" width="1200" height="900">
       <div class="caption">Eye Atelier<br>Old Bridge, NJ</div>
-      <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
-      <div class="winter-corner-spray" aria-hidden="true">
-        <svg viewBox="0 0 120 150" fill="none">
-          <g stroke="var(--winter-green)" stroke-width="1.3" stroke-linecap="round" fill="none">
-            <path d="M8 6 C25 20 40 50 55 90"/>
-            <path d="M8 6 C20 15 35 30 50 55"/>
-            <path d="M8 6 C15 10 25 18 38 30"/>
-            <path d="M18 14 L26 10"/>
-            <path d="M18 14 L14 22"/>
-            <path d="M30 34 L38 28"/>
-            <path d="M30 34 L24 40"/>
-            <path d="M42 58 L50 52"/>
-            <path d="M42 58 L36 65"/>
-            <path d="M50 78 L58 74"/>
-            <path d="M50 78 L44 85"/>
-            <path d="M22 20 L29 15"/>
-            <path d="M22 20 L17 27"/>
-            <path d="M38 40 L45 35"/>
-            <path d="M38 40 L32 46"/>
-          </g>
-          <g fill="var(--winter-flock)" opacity="0.92">
-            <circle cx="55" cy="90" r="2"/>
-            <circle cx="59" cy="86" r="1.5"/>
-            <circle cx="52" cy="94" r="1.3"/>
-            <circle cx="50" cy="55" r="1.7"/>
-            <circle cx="54" cy="51" r="1.2"/>
-            <circle cx="47" cy="59" r="1.1"/>
-            <circle cx="38" cy="30" r="1.6"/>
-            <circle cx="42" cy="27" r="1.1"/>
-            <circle cx="35" cy="34" r="1"/>
-          </g>
-          <g stroke="var(--winter-gold)" stroke-width="0.9">
-            <path d="M42 58 L42 68"/>
-            <path d="M50 55 L50 65"/>
-            <path d="M50 78 L50 86"/>
-          </g>
-          <g fill="var(--winter-gold)">
-            <circle cx="42" cy="71" r="3"/>
-            <circle cx="50" cy="68" r="2.4"/>
-            <circle cx="50" cy="89" r="2.1"/>
-          </g>
-          <g fill="var(--winter-flock)" opacity="0.75">
-            <circle cx="40.8" cy="69.6" r="0.9"/>
-            <circle cx="48.9" cy="66.7" r="0.75"/>
-            <circle cx="48.9" cy="87.7" r="0.65"/>
-          </g>
-          <path d="M26 6 L29 13 L36 15 L29 17 L26 24 L23 17 L16 15 L23 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
-        </svg>
-      </div>
-      <!-- /SEASONAL -->
     </div>
   </div>
 </section>
+END ORIGINAL HERO -->
+
+<!-- SEASONAL: WINTER HERO TAKEOVER — remove this entire section in January -->
+<section class="winter-hero" id="top" aria-label="Eye Atelier — holiday 2026">
+  <div class="winter-hero-media" aria-hidden="true">
+    <img src="store-counter.jpeg" alt="" loading="eager">
+    <div class="winter-hero-veil"></div>
+    <div class="winter-hero-glow"></div>
+  </div>
+  <div class="winter-hero-inner">
+    <div class="winter-hero-edition">Vol. I &nbsp;·&nbsp; No. 02<br>Holiday / Winter MMXXVI</div>
+    <div class="winter-hero-ornament" aria-hidden="true">
+      <svg viewBox="0 0 220 44" fill="none">
+        <g>
+          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+            <path d="M4 18 H30"/>
+            <path d="M9 18 L14 10"/>
+            <path d="M9 18 L13 25"/>
+            <path d="M14 18 L19 11"/>
+            <path d="M14 18 L18 24"/>
+            <path d="M19 18 L23 12"/>
+            <path d="M19 18 L22 23"/>
+            <path d="M24 18 L27 13"/>
+            <path d="M24 18 L26 22"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.9">
+            <circle cx="14" cy="10" r="1.3"/>
+            <circle cx="19" cy="11" r="1.1"/>
+            <circle cx="23" cy="12" r="1"/>
+            <circle cx="27" cy="13" r="0.9"/>
+          </g>
+          <g stroke="var(--winter-gold)" stroke-width="0.9">
+            <path d="M26 22 L26 30"/>
+            <path d="M22 23 L22 29"/>
+          </g>
+          <g fill="var(--winter-gold)">
+            <circle cx="26" cy="33" r="2.3"/>
+            <circle cx="22" cy="31" r="1.7"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.7">
+            <circle cx="25.2" cy="32.2" r="0.6"/>
+            <circle cx="21.3" cy="30.3" r="0.5"/>
+          </g>
+        </g>
+        <path d="M110 5 L115 16 L126 19 L115 22 L110 33 L105 22 L94 19 L105 16 Z" fill="var(--winter-gold)" opacity="0.95"/>
+        <g transform="translate(220,0) scale(-1,1)">
+          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+            <path d="M4 18 H30"/>
+            <path d="M9 18 L14 10"/>
+            <path d="M9 18 L13 25"/>
+            <path d="M14 18 L19 11"/>
+            <path d="M14 18 L18 24"/>
+            <path d="M19 18 L23 12"/>
+            <path d="M19 18 L22 23"/>
+            <path d="M24 18 L27 13"/>
+            <path d="M24 18 L26 22"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.9">
+            <circle cx="14" cy="10" r="1.3"/>
+            <circle cx="19" cy="11" r="1.1"/>
+            <circle cx="23" cy="12" r="1"/>
+            <circle cx="27" cy="13" r="0.9"/>
+          </g>
+          <g stroke="var(--winter-gold)" stroke-width="0.9">
+            <path d="M26 22 L26 30"/>
+            <path d="M22 23 L22 29"/>
+          </g>
+          <g fill="var(--winter-gold)">
+            <circle cx="26" cy="33" r="2.3"/>
+            <circle cx="22" cy="31" r="1.7"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.7">
+            <circle cx="25.2" cy="32.2" r="0.6"/>
+            <circle cx="21.3" cy="30.3" r="0.5"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="winter-hero-eyebrow">Eye Atelier · Old Bridge, NJ</p>
+    <h1 class="winter-hero-title">A Season to <em>See</em> Beautifully.</h1>
+    <p class="winter-hero-sub">Celebrate the holidays. Discover exceptional gifts. Welcome the New Year in style.</p>
+    <div class="winter-hero-actions">
+      <a href="tel:+17326968933" class="winter-hero-cta js-exam-cta">Schedule an Eye Exam</a>
+      <a href="#brands" class="winter-hero-link">Explore the Collection ↓</a>
+    </div>
+  </div>
+</section>
+<!-- /SEASONAL -->
 
 <!-- PROMO VIDEO -->
 <section class="promo-video-wrap" aria-label="Eye Atelier promotional video">
