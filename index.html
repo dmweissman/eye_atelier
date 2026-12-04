@@ -719,24 +719,39 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       hero renders again (keep the markup inside, delete only the
       <!-- and --> lines around it).
    4. Remove class="winter-takeover" from <body>.
-   5. Delete the two remaining HTML snippets marked
+   5. Delete the remaining HTML snippets marked
       "SEASONAL: WINTER/HOLIDAY ACCENT — remove in January"
-      (the storefront corner spray and the footer flourish).
+      (the page-top garland trim, the storefront corner spray, the
+      footer garland trim, and the footer flourish).
    ================================================================ */
 :root {
   --winter-green: #3f5945;
   --winter-green-dark: #87ab91;
   --winter-gold: #b9935c;
+  --winter-red: #8a3030;
   --winter-flock: #fdf8ee;
   --winter-glow: rgba(252, 244, 222, 0.55);
   --winter-ink: #14130f;
   --winter-cream: #f3ead9;
 }
 
-/* -- Site-wide gilding: re-tints numerals, drop-caps, icons, quote
-      marks and link hovers that already use --accent / --rule -- */
-body.winter-takeover { --rule: rgba(185,147,92,0.38); --accent: var(--winter-gold); }
+/* -- Site-wide warmth: ivory-tinted backgrounds, gilded numerals,
+      drop-caps, icons, quote marks and link hovers (--accent/--rule),
+      already used throughout About/Experience/Brands/Reviews/Footer -- */
+body.winter-takeover { --rule: rgba(185,147,92,0.4); --accent: var(--winter-gold); --bg: #f3ead9; --bg-deep: #ead9b8; }
 
+/* -- A tileable little pine-tuft + berry + light garland trim,
+      used across the top of the hero, the nav, and the footer -- */
+.winter-garland-trim {
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='40' viewBox='0 0 70 40'%3E%3Cg stroke='%233f5945' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M35 0 L22 22'/%3E%3Cpath d='M35 0 L30 26'/%3E%3Cpath d='M35 0 L35 28'/%3E%3Cpath d='M35 0 L40 26'/%3E%3Cpath d='M35 0 L48 22'/%3E%3C/g%3E%3Ccircle cx='35' cy='30' r='3' fill='%238a3030'/%3E%3Ccircle cx='24' cy='20' r='1.8' fill='%23b9935c'/%3E%3Ccircle cx='46' cy='20' r='1.8' fill='%23b9935c'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 70px 40px;
+  background-position: top center;
+}
+.winter-garland-trim.on-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='40' viewBox='0 0 70 40'%3E%3Cg stroke='%2387ab91' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M35 0 L22 22'/%3E%3Cpath d='M35 0 L30 26'/%3E%3Cpath d='M35 0 L35 28'/%3E%3Cpath d='M35 0 L40 26'/%3E%3Cpath d='M35 0 L48 22'/%3E%3C/g%3E%3Ccircle cx='35' cy='30' r='3' fill='%23b03a3a'/%3E%3Ccircle cx='24' cy='20' r='1.8' fill='%23e0b878'/%3E%3Ccircle cx='46' cy='20' r='1.8' fill='%23e0b878'/%3E%3C/svg%3E");
+}
 /* -- Nav + mobile menu: dark, gold-trimmed, to match the new hero -- */
 body.winter-takeover .nav { background: rgba(13,12,10,0.88); border-bottom-color: rgba(185,147,92,0.3); }
 body.winter-takeover .nav-links a,
@@ -755,8 +770,9 @@ body.winter-takeover .mobile-menu .mm-contact a,
 body.winter-takeover .mobile-menu .mm-contact small,
 body.winter-takeover .mobile-menu .social-icons a { color: var(--winter-cream); }
 
-/* -- Footer: dark bookend to match the hero -- */
-body.winter-takeover footer { background: var(--winter-ink); border-top-color: rgba(185,147,92,0.25); }
+/* -- Footer: dark bookend to match the hero, with its own garland trim -- */
+body.winter-takeover footer { background: var(--winter-ink); border-top: none; padding-top: 0; }
+body.winter-takeover .foot-inner { padding-top: 48px; }
 body.winter-takeover .foot-col a,
 body.winter-takeover .foot-mark,
 body.winter-takeover .foot-mark small,
@@ -770,6 +786,17 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
 
 .foot-flourish { display: flex; align-items: center; margin: 14px 0 20px; }
 .foot-flourish svg { width: clamp(110px, 12vw, 150px); height: auto; }
+
+/* -- Hero flanking Christmas trees + Hanukkah menorah accent -- */
+.winter-hero-tree { position: absolute; bottom: 0; z-index: 1; width: clamp(60px, 7vw, 96px); opacity: 0.92; pointer-events: none; }
+.winter-hero-tree.left { left: clamp(14px, 4vw, 70px); }
+.winter-hero-tree.right { right: clamp(14px, 4vw, 70px); }
+.winter-hero-tree svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)); }
+.winter-hero-menorah { width: clamp(110px, 12vw, 150px); margin: 0 auto 22px; opacity: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+.winter-hero-menorah svg { width: 100%; height: auto; display: block; }
+@media (max-width: 760px) {
+  .winter-hero-tree { display: none; }
+}
 
 /* -- "Pay a Visit": warm glow + storefront corner spray -- */
 .visit-wrap { position: relative; overflow: hidden; }
@@ -788,9 +815,10 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
 /* -- Winter Hero (December takeover) -- */
 .winter-hero { position: relative; min-height: 88vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .winter-hero-media { position: absolute; inset: 0; z-index: 0; }
-.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8) brightness(0.5); }
-.winter-hero-veil { position: absolute; inset: 0; background: linear-gradient(185deg, rgba(10,9,7,0.74) 0%, rgba(14,18,15,0.82) 55%, rgba(8,7,6,0.93) 100%); }
-.winter-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 28%, rgba(252,229,170,0.22) 0%, transparent 62%); }
+.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) brightness(0.68) contrast(1.04); }
+.winter-hero-veil { position: absolute; inset: 0; background: linear-gradient(185deg, rgba(44,31,15,0.48) 0%, rgba(34,28,17,0.54) 42%, rgba(16,13,8,0.74) 100%); }
+.winter-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 24%, rgba(252,229,170,0.3) 0%, transparent 56%), radial-gradient(ellipse 60% 46% at 50% 64%, rgba(8,7,5,0.42) 0%, transparent 72%); }
+.winter-hero .winter-garland-trim { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
 .winter-hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(70px,10vw,120px); text-align: center; color: var(--winter-cream); }
 .winter-hero-edition { font-family:'Jost',sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(243,234,217,0.55); margin-bottom: 30px; line-height: 1.8; }
 .winter-hero-ornament { --winter-green: var(--winter-green-dark); margin: 0 auto 26px; width: clamp(170px,22vw,250px); }
@@ -802,8 +830,8 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
 .winter-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .winter-hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 17px 38px; background: var(--winter-gold); color: var(--winter-ink); border: 1px solid var(--winter-gold); border-radius: 999px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.25s ease, color 0.25s ease; }
 .winter-hero-cta:hover { background: transparent; color: var(--winter-gold); }
-.winter-hero-link { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(243,234,217,0.72); border-bottom: 1px solid rgba(243,234,217,0.3); padding-bottom: 3px; transition: color 0.2s ease, border-color 0.2s ease; }
-.winter-hero-link:hover { color: var(--winter-cream); border-color: var(--winter-cream); }
+.winter-hero-link { display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border: 1px solid rgba(243,234,217,0.45); border-radius: 4px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--winter-cream); transition: background 0.2s ease, border-color 0.2s ease; }
+.winter-hero-link:hover { background: rgba(243,234,217,0.1); border-color: var(--winter-cream); }
 
 @media (max-width: 960px) {
   .foot-flourish svg { width: clamp(96px, 28vw, 118px); }
@@ -812,6 +840,8 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
   .winter-hero { min-height: 80vh; }
   .winter-hero-inner { padding: 78px var(--pad) 56px; }
   .winter-hero-ornament { width: clamp(130px, 46vw, 190px); margin-bottom: 20px; }
+  .winter-hero-menorah { width: clamp(70px, 24vw, 94px); }
+  .winter-garland-trim { height: 30px; background-size: 52px 30px; }
 }
 /* ================================================================
    END SEASONAL — DECEMBER HOLIDAY TAKEOVER
@@ -909,8 +939,64 @@ END ORIGINAL HERO -->
     <div class="winter-hero-veil"></div>
     <div class="winter-hero-glow"></div>
   </div>
+  <div class="winter-garland-trim on-dark" aria-hidden="true"></div>
+  <div class="winter-hero-tree left" aria-hidden="true">
+    <svg viewBox="0 0 60 90" fill="none">
+      <path d="M30 6 L10 34 H22 L6 58 H24 L4 82 H56 L36 58 H54 L38 34 H50 Z" fill="var(--winter-green-dark)"/>
+      <rect x="26" y="82" width="8" height="8" fill="#5c4a36"/>
+      <circle cx="30" cy="6" r="2.4" fill="var(--winter-gold)"/>
+      <g fill="var(--winter-gold)" opacity="0.9">
+        <circle cx="18" cy="40" r="1.6"/>
+        <circle cx="40" cy="36" r="1.6"/>
+        <circle cx="14" cy="62" r="1.6"/>
+        <circle cx="46" cy="60" r="1.6"/>
+        <circle cx="24" cy="74" r="1.6"/>
+        <circle cx="36" cy="76" r="1.6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="winter-hero-tree right" aria-hidden="true">
+    <svg viewBox="0 0 60 90" fill="none">
+      <path d="M30 6 L10 34 H22 L6 58 H24 L4 82 H56 L36 58 H54 L38 34 H50 Z" fill="var(--winter-green-dark)"/>
+      <rect x="26" y="82" width="8" height="8" fill="#5c4a36"/>
+      <circle cx="30" cy="6" r="2.4" fill="var(--winter-gold)"/>
+      <g fill="var(--winter-gold)" opacity="0.9">
+        <circle cx="18" cy="40" r="1.6"/>
+        <circle cx="40" cy="36" r="1.6"/>
+        <circle cx="14" cy="62" r="1.6"/>
+        <circle cx="46" cy="60" r="1.6"/>
+        <circle cx="24" cy="74" r="1.6"/>
+        <circle cx="36" cy="76" r="1.6"/>
+      </g>
+    </svg>
+  </div>
   <div class="winter-hero-inner">
     <div class="winter-hero-edition">Vol. I &nbsp;·&nbsp; No. 02<br>Holiday / Winter MMXXVI</div>
+    <div class="winter-hero-menorah" aria-hidden="true">
+      <svg viewBox="0 0 100 60" fill="none">
+        <g stroke="var(--winter-gold)" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M50 10 V40"/>
+          <path d="M10 40 H90"/>
+          <path d="M50 40 V50"/>
+          <path d="M30 50 H70"/>
+          <path d="M18 40 V20"/>
+          <path d="M30 40 V26"/>
+          <path d="M42 40 V16"/>
+          <path d="M58 40 V16"/>
+          <path d="M70 40 V26"/>
+          <path d="M82 40 V20"/>
+        </g>
+        <g fill="var(--winter-gold)">
+          <circle cx="50" cy="8" r="2.6"/>
+          <circle cx="18" cy="18" r="2.2"/>
+          <circle cx="30" cy="24" r="2.2"/>
+          <circle cx="42" cy="14" r="2.2"/>
+          <circle cx="58" cy="14" r="2.2"/>
+          <circle cx="70" cy="24" r="2.2"/>
+          <circle cx="82" cy="18" r="2.2"/>
+        </g>
+      </svg>
+    </div>
     <div class="winter-hero-ornament" aria-hidden="true">
       <svg viewBox="0 0 220 44" fill="none">
         <g>
@@ -1339,6 +1425,9 @@ END ORIGINAL HERO -->
 
 <!-- FOOTER -->
 <footer>
+  <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+  <div class="winter-garland-trim on-dark" aria-hidden="true"></div>
+  <!-- /SEASONAL -->
   <div class="foot-inner">
     <div>
       <div class="foot-mark">Eye <em>Atelier</em><small>Est. Old Bridge · NJ</small></div>
