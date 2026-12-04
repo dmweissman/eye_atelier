@@ -704,18 +704,19 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 /* ================================================================
    SEASONAL — WINTER / HOLIDAY ACCENTS (homepage only)
    Added for the winter/holiday refresh. To revert in January,
-   delete this entire block, plus the two HTML snippets in the body
+   delete this entire block, plus the four HTML snippets in the body
    marked "SEASONAL: WINTER/HOLIDAY ACCENT — remove in January".
    ================================================================ */
 :root {
-  --winter-green: var(--forest);
-  --winter-gold: #9c8960;
-  --winter-glow: rgba(252, 244, 222, 0.5);
+  --winter-green: #3f5945;
+  --winter-gold: #b9935c;
+  --winter-flock: #fdf8ee;
+  --winter-glow: rgba(252, 244, 222, 0.55);
 }
-.winter-garland { display: flex; align-items: center; justify-content: center; padding: 16px 0; background: var(--bg); }
-.winter-garland svg { width: clamp(150px, 20vw, 220px); height: auto; display: block; opacity: 0.82; }
+.winter-garland { display: flex; align-items: center; justify-content: center; padding: 18px 0; background: var(--bg); }
+.winter-garland svg { width: clamp(160px, 20vw, 230px); height: auto; display: block; }
 .foot-flourish { display: flex; align-items: center; margin: 14px 0 20px; }
-.foot-flourish svg { width: clamp(100px, 11vw, 140px); height: auto; opacity: 0.78; }
+.foot-flourish svg { width: clamp(110px, 12vw, 150px); height: auto; }
 .visit-wrap { position: relative; overflow: hidden; }
 .visit-wrap::before {
   content: "";
@@ -725,11 +726,17 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   pointer-events: none; z-index: 0;
 }
 .visit-wrap > .wrap { position: relative; z-index: 1; }
+.winter-corner-spray { position: absolute; top: -8px; z-index: 2; pointer-events: none; }
+.winter-corner-spray svg { width: clamp(72px, 9vw, 112px); height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3)); }
+.hero-image .winter-corner-spray { right: -8px; }
+.hero-image .winter-corner-spray svg { transform: scaleX(-1); }
+.visit-map .winter-corner-spray { left: -8px; }
 @media (max-width: 960px) {
-  .winter-garland { padding: 12px 0; }
-  .winter-garland svg { width: clamp(130px, 38vw, 180px); }
-  .foot-flourish svg { width: clamp(90px, 26vw, 110px); }
+  .winter-garland { padding: 13px 0; }
+  .winter-garland svg { width: clamp(140px, 40vw, 190px); }
+  .foot-flourish svg { width: clamp(96px, 28vw, 118px); }
   .foot-flourish { margin: 10px 0 16px; }
+  .winter-corner-spray svg { width: clamp(58px, 20vw, 82px); }
 }
 /* ================================================================
    END SEASONAL — WINTER / HOLIDAY ACCENTS
@@ -784,34 +791,70 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 
 <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
 <div class="winter-garland" aria-hidden="true">
-  <svg viewBox="0 0 220 32" fill="none">
-    <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round">
-      <path d="M4 16 H30"/>
-      <path d="M9 16 L14 8"/>
-      <path d="M9 16 L13 23"/>
-      <path d="M14 16 L19 9"/>
-      <path d="M14 16 L18 22"/>
-      <path d="M19 16 L23 10"/>
-      <path d="M19 16 L22 21"/>
-      <path d="M24 16 L27 11"/>
-      <path d="M24 16 L26 20"/>
+  <svg viewBox="0 0 220 44" fill="none">
+    <g>
+      <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+        <path d="M4 18 H30"/>
+        <path d="M9 18 L14 10"/>
+        <path d="M9 18 L13 25"/>
+        <path d="M14 18 L19 11"/>
+        <path d="M14 18 L18 24"/>
+        <path d="M19 18 L23 12"/>
+        <path d="M19 18 L22 23"/>
+        <path d="M24 18 L27 13"/>
+        <path d="M24 18 L26 22"/>
+      </g>
+      <g fill="var(--winter-flock)" opacity="0.9">
+        <circle cx="14" cy="10" r="1.3"/>
+        <circle cx="19" cy="11" r="1.1"/>
+        <circle cx="23" cy="12" r="1"/>
+        <circle cx="27" cy="13" r="0.9"/>
+      </g>
+      <g stroke="var(--winter-gold)" stroke-width="0.9">
+        <path d="M26 22 L26 30"/>
+        <path d="M22 23 L22 29"/>
+      </g>
+      <g fill="var(--winter-gold)">
+        <circle cx="26" cy="33" r="2.3"/>
+        <circle cx="22" cy="31" r="1.7"/>
+      </g>
+      <g fill="var(--winter-flock)" opacity="0.7">
+        <circle cx="25.2" cy="32.2" r="0.6"/>
+        <circle cx="21.3" cy="30.3" r="0.5"/>
+      </g>
     </g>
-    <circle cx="27" cy="11" r="1.5" fill="var(--winter-gold)"/>
-    <circle cx="26" cy="20" r="1.5" fill="var(--winter-gold)"/>
-    <path d="M110 3 L114 13 L124 16 L114 19 L110 29 L106 19 L96 16 L106 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
-    <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" transform="translate(220,0) scale(-1,1)">
-      <path d="M4 16 H30"/>
-      <path d="M9 16 L14 8"/>
-      <path d="M9 16 L13 23"/>
-      <path d="M14 16 L19 9"/>
-      <path d="M14 16 L18 22"/>
-      <path d="M19 16 L23 10"/>
-      <path d="M19 16 L22 21"/>
-      <path d="M24 16 L27 11"/>
-      <path d="M24 16 L26 20"/>
+    <path d="M110 5 L115 16 L126 19 L115 22 L110 33 L105 22 L94 19 L105 16 Z" fill="var(--winter-gold)" opacity="0.95"/>
+    <g transform="translate(220,0) scale(-1,1)">
+      <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+        <path d="M4 18 H30"/>
+        <path d="M9 18 L14 10"/>
+        <path d="M9 18 L13 25"/>
+        <path d="M14 18 L19 11"/>
+        <path d="M14 18 L18 24"/>
+        <path d="M19 18 L23 12"/>
+        <path d="M19 18 L22 23"/>
+        <path d="M24 18 L27 13"/>
+        <path d="M24 18 L26 22"/>
+      </g>
+      <g fill="var(--winter-flock)" opacity="0.9">
+        <circle cx="14" cy="10" r="1.3"/>
+        <circle cx="19" cy="11" r="1.1"/>
+        <circle cx="23" cy="12" r="1"/>
+        <circle cx="27" cy="13" r="0.9"/>
+      </g>
+      <g stroke="var(--winter-gold)" stroke-width="0.9">
+        <path d="M26 22 L26 30"/>
+        <path d="M22 23 L22 29"/>
+      </g>
+      <g fill="var(--winter-gold)">
+        <circle cx="26" cy="33" r="2.3"/>
+        <circle cx="22" cy="31" r="1.7"/>
+      </g>
+      <g fill="var(--winter-flock)" opacity="0.7">
+        <circle cx="25.2" cy="32.2" r="0.6"/>
+        <circle cx="21.3" cy="30.3" r="0.5"/>
+      </g>
     </g>
-    <circle cx="193" cy="11" r="1.5" fill="var(--winter-gold)"/>
-    <circle cx="194" cy="20" r="1.5" fill="var(--winter-gold)"/>
   </svg>
 </div>
 <!-- /SEASONAL -->
@@ -842,6 +885,56 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="tag">The Salon</div>
       <img src="store-counter.jpeg" alt="Eye Atelier luxury optical boutique interior in Old Bridge, NJ — designer eyewear displays along a backlit wall" loading="lazy" width="1200" height="900">
       <div class="caption">Eye Atelier<br>Old Bridge, NJ</div>
+      <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+      <div class="winter-corner-spray" aria-hidden="true">
+        <svg viewBox="0 0 120 150" fill="none">
+          <g stroke="var(--winter-green)" stroke-width="1.3" stroke-linecap="round" fill="none">
+            <path d="M8 6 C25 20 40 50 55 90"/>
+            <path d="M8 6 C20 15 35 30 50 55"/>
+            <path d="M8 6 C15 10 25 18 38 30"/>
+            <path d="M18 14 L26 10"/>
+            <path d="M18 14 L14 22"/>
+            <path d="M30 34 L38 28"/>
+            <path d="M30 34 L24 40"/>
+            <path d="M42 58 L50 52"/>
+            <path d="M42 58 L36 65"/>
+            <path d="M50 78 L58 74"/>
+            <path d="M50 78 L44 85"/>
+            <path d="M22 20 L29 15"/>
+            <path d="M22 20 L17 27"/>
+            <path d="M38 40 L45 35"/>
+            <path d="M38 40 L32 46"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.92">
+            <circle cx="55" cy="90" r="2"/>
+            <circle cx="59" cy="86" r="1.5"/>
+            <circle cx="52" cy="94" r="1.3"/>
+            <circle cx="50" cy="55" r="1.7"/>
+            <circle cx="54" cy="51" r="1.2"/>
+            <circle cx="47" cy="59" r="1.1"/>
+            <circle cx="38" cy="30" r="1.6"/>
+            <circle cx="42" cy="27" r="1.1"/>
+            <circle cx="35" cy="34" r="1"/>
+          </g>
+          <g stroke="var(--winter-gold)" stroke-width="0.9">
+            <path d="M42 58 L42 68"/>
+            <path d="M50 55 L50 65"/>
+            <path d="M50 78 L50 86"/>
+          </g>
+          <g fill="var(--winter-gold)">
+            <circle cx="42" cy="71" r="3"/>
+            <circle cx="50" cy="68" r="2.4"/>
+            <circle cx="50" cy="89" r="2.1"/>
+          </g>
+          <g fill="var(--winter-flock)" opacity="0.75">
+            <circle cx="40.8" cy="69.6" r="0.9"/>
+            <circle cx="48.9" cy="66.7" r="0.75"/>
+            <circle cx="48.9" cy="87.7" r="0.65"/>
+          </g>
+          <path d="M26 6 L29 13 L36 15 L29 17 L26 24 L23 17 L16 15 L23 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
+        </svg>
+      </div>
+      <!-- /SEASONAL -->
     </div>
   </div>
 </section>
@@ -1100,6 +1193,56 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="visit-map">
         <img src="storefront-exterior.jpg" alt="The Eye Atelier storefront at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ">
         <span class="visit-map-url">eyeatelier.com</span>
+        <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+        <div class="winter-corner-spray" aria-hidden="true">
+          <svg viewBox="0 0 120 150" fill="none">
+            <g stroke="var(--winter-green)" stroke-width="1.3" stroke-linecap="round" fill="none">
+              <path d="M8 6 C25 20 40 50 55 90"/>
+              <path d="M8 6 C20 15 35 30 50 55"/>
+              <path d="M8 6 C15 10 25 18 38 30"/>
+              <path d="M18 14 L26 10"/>
+              <path d="M18 14 L14 22"/>
+              <path d="M30 34 L38 28"/>
+              <path d="M30 34 L24 40"/>
+              <path d="M42 58 L50 52"/>
+              <path d="M42 58 L36 65"/>
+              <path d="M50 78 L58 74"/>
+              <path d="M50 78 L44 85"/>
+              <path d="M22 20 L29 15"/>
+              <path d="M22 20 L17 27"/>
+              <path d="M38 40 L45 35"/>
+              <path d="M38 40 L32 46"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.92">
+              <circle cx="55" cy="90" r="2"/>
+              <circle cx="59" cy="86" r="1.5"/>
+              <circle cx="52" cy="94" r="1.3"/>
+              <circle cx="50" cy="55" r="1.7"/>
+              <circle cx="54" cy="51" r="1.2"/>
+              <circle cx="47" cy="59" r="1.1"/>
+              <circle cx="38" cy="30" r="1.6"/>
+              <circle cx="42" cy="27" r="1.1"/>
+              <circle cx="35" cy="34" r="1"/>
+            </g>
+            <g stroke="var(--winter-gold)" stroke-width="0.9">
+              <path d="M42 58 L42 68"/>
+              <path d="M50 55 L50 65"/>
+              <path d="M50 78 L50 86"/>
+            </g>
+            <g fill="var(--winter-gold)">
+              <circle cx="42" cy="71" r="3"/>
+              <circle cx="50" cy="68" r="2.4"/>
+              <circle cx="50" cy="89" r="2.1"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.75">
+              <circle cx="40.8" cy="69.6" r="0.9"/>
+              <circle cx="48.9" cy="66.7" r="0.75"/>
+              <circle cx="48.9" cy="87.7" r="0.65"/>
+            </g>
+            <path d="M26 6 L29 13 L36 15 L29 17 L26 24 L23 17 L16 15 L23 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
+          </svg>
+        </div>
+        <!-- /SEASONAL -->
       </div>
 
       <div class="visit-info">
@@ -1151,28 +1294,70 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <div class="foot-mark">Eye <em>Atelier</em><small>Est. Old Bridge · NJ</small></div>
       <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
       <div class="foot-flourish" aria-hidden="true">
-        <svg viewBox="0 0 220 32" fill="none">
-          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round">
-            <path d="M6 16 H34"/>
-            <path d="M12 16 L22 7"/>
-            <path d="M17 16 L29 5"/>
-            <path d="M22 16 L34 9"/>
-            <path d="M12 16 L19 25"/>
-            <path d="M17 16 L27 27"/>
+        <svg viewBox="0 0 220 44" fill="none">
+          <g>
+            <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+              <path d="M4 18 H30"/>
+              <path d="M9 18 L14 10"/>
+              <path d="M9 18 L13 25"/>
+              <path d="M14 18 L19 11"/>
+              <path d="M14 18 L18 24"/>
+              <path d="M19 18 L23 12"/>
+              <path d="M19 18 L22 23"/>
+              <path d="M24 18 L27 13"/>
+              <path d="M24 18 L26 22"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.9">
+              <circle cx="14" cy="10" r="1.3"/>
+              <circle cx="19" cy="11" r="1.1"/>
+              <circle cx="23" cy="12" r="1"/>
+              <circle cx="27" cy="13" r="0.9"/>
+            </g>
+            <g stroke="var(--winter-gold)" stroke-width="0.9">
+              <path d="M26 22 L26 30"/>
+              <path d="M22 23 L22 29"/>
+            </g>
+            <g fill="var(--winter-gold)">
+              <circle cx="26" cy="33" r="2.3"/>
+              <circle cx="22" cy="31" r="1.7"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.7">
+              <circle cx="25.2" cy="32.2" r="0.6"/>
+              <circle cx="21.3" cy="30.3" r="0.5"/>
+            </g>
           </g>
-          <circle cx="29" cy="5" r="1.7" fill="var(--winter-gold)"/>
-          <circle cx="27" cy="27" r="1.7" fill="var(--winter-gold)"/>
-          <path d="M110 3 L114 13 L124 16 L114 19 L110 29 L106 19 L96 16 L106 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
-          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" transform="translate(220,0) scale(-1,1)">
-            <path d="M6 16 H34"/>
-            <path d="M12 16 L22 7"/>
-            <path d="M17 16 L29 5"/>
-            <path d="M22 16 L34 9"/>
-            <path d="M12 16 L19 25"/>
-            <path d="M17 16 L27 27"/>
+          <path d="M110 5 L115 16 L126 19 L115 22 L110 33 L105 22 L94 19 L105 16 Z" fill="var(--winter-gold)" opacity="0.95"/>
+          <g transform="translate(220,0) scale(-1,1)">
+            <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" fill="none">
+              <path d="M4 18 H30"/>
+              <path d="M9 18 L14 10"/>
+              <path d="M9 18 L13 25"/>
+              <path d="M14 18 L19 11"/>
+              <path d="M14 18 L18 24"/>
+              <path d="M19 18 L23 12"/>
+              <path d="M19 18 L22 23"/>
+              <path d="M24 18 L27 13"/>
+              <path d="M24 18 L26 22"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.9">
+              <circle cx="14" cy="10" r="1.3"/>
+              <circle cx="19" cy="11" r="1.1"/>
+              <circle cx="23" cy="12" r="1"/>
+              <circle cx="27" cy="13" r="0.9"/>
+            </g>
+            <g stroke="var(--winter-gold)" stroke-width="0.9">
+              <path d="M26 22 L26 30"/>
+              <path d="M22 23 L22 29"/>
+            </g>
+            <g fill="var(--winter-gold)">
+              <circle cx="26" cy="33" r="2.3"/>
+              <circle cx="22" cy="31" r="1.7"/>
+            </g>
+            <g fill="var(--winter-flock)" opacity="0.7">
+              <circle cx="25.2" cy="32.2" r="0.6"/>
+              <circle cx="21.3" cy="30.3" r="0.5"/>
+            </g>
           </g>
-          <circle cx="191" cy="5" r="1.7" fill="var(--winter-gold)"/>
-          <circle cx="193" cy="27" r="1.7" fill="var(--winter-gold)"/>
         </svg>
       </div>
       <!-- /SEASONAL -->
