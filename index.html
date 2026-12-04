@@ -700,6 +700,40 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 @media (max-width: 480px) {
   .exam-modal { padding: 36px 24px 26px; }
 }
+
+/* ================================================================
+   SEASONAL — WINTER / HOLIDAY ACCENTS (homepage only)
+   Added for the winter/holiday refresh. To revert in January,
+   delete this entire block, plus the two HTML snippets in the body
+   marked "SEASONAL: WINTER/HOLIDAY ACCENT — remove in January".
+   ================================================================ */
+:root {
+  --winter-green: var(--forest);
+  --winter-gold: #9c8960;
+  --winter-glow: rgba(252, 244, 222, 0.5);
+}
+.winter-garland { display: flex; align-items: center; justify-content: center; padding: 16px 0; background: var(--bg); }
+.winter-garland svg { width: clamp(150px, 20vw, 220px); height: auto; display: block; opacity: 0.82; }
+.foot-flourish { display: flex; align-items: center; margin: 14px 0 20px; }
+.foot-flourish svg { width: clamp(100px, 11vw, 140px); height: auto; opacity: 0.78; }
+.visit-wrap { position: relative; overflow: hidden; }
+.visit-wrap::before {
+  content: "";
+  position: absolute; top: -15%; left: 50%; width: 140%; height: 65%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, var(--winter-glow) 0%, transparent 72%);
+  pointer-events: none; z-index: 0;
+}
+.visit-wrap > .wrap { position: relative; z-index: 1; }
+@media (max-width: 960px) {
+  .winter-garland { padding: 12px 0; }
+  .winter-garland svg { width: clamp(130px, 38vw, 180px); }
+  .foot-flourish svg { width: clamp(90px, 26vw, 110px); }
+  .foot-flourish { margin: 10px 0 16px; }
+}
+/* ================================================================
+   END SEASONAL — WINTER / HOLIDAY ACCENTS
+   ================================================================ */
 </style>
 </head>
 <body>
@@ -747,6 +781,40 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     </div>
   </div>
 </div>
+
+<!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+<div class="winter-garland" aria-hidden="true">
+  <svg viewBox="0 0 220 32" fill="none">
+    <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round">
+      <path d="M4 16 H30"/>
+      <path d="M9 16 L14 8"/>
+      <path d="M9 16 L13 23"/>
+      <path d="M14 16 L19 9"/>
+      <path d="M14 16 L18 22"/>
+      <path d="M19 16 L23 10"/>
+      <path d="M19 16 L22 21"/>
+      <path d="M24 16 L27 11"/>
+      <path d="M24 16 L26 20"/>
+    </g>
+    <circle cx="27" cy="11" r="1.5" fill="var(--winter-gold)"/>
+    <circle cx="26" cy="20" r="1.5" fill="var(--winter-gold)"/>
+    <path d="M110 3 L114 13 L124 16 L114 19 L110 29 L106 19 L96 16 L106 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
+    <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" transform="translate(220,0) scale(-1,1)">
+      <path d="M4 16 H30"/>
+      <path d="M9 16 L14 8"/>
+      <path d="M9 16 L13 23"/>
+      <path d="M14 16 L19 9"/>
+      <path d="M14 16 L18 22"/>
+      <path d="M19 16 L23 10"/>
+      <path d="M19 16 L22 21"/>
+      <path d="M24 16 L27 11"/>
+      <path d="M24 16 L26 20"/>
+    </g>
+    <circle cx="193" cy="11" r="1.5" fill="var(--winter-gold)"/>
+    <circle cx="194" cy="20" r="1.5" fill="var(--winter-gold)"/>
+  </svg>
+</div>
+<!-- /SEASONAL -->
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -1081,6 +1149,33 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   <div class="foot-inner">
     <div>
       <div class="foot-mark">Eye <em>Atelier</em><small>Est. Old Bridge · NJ</small></div>
+      <!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+      <div class="foot-flourish" aria-hidden="true">
+        <svg viewBox="0 0 220 32" fill="none">
+          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round">
+            <path d="M6 16 H34"/>
+            <path d="M12 16 L22 7"/>
+            <path d="M17 16 L29 5"/>
+            <path d="M22 16 L34 9"/>
+            <path d="M12 16 L19 25"/>
+            <path d="M17 16 L27 27"/>
+          </g>
+          <circle cx="29" cy="5" r="1.7" fill="var(--winter-gold)"/>
+          <circle cx="27" cy="27" r="1.7" fill="var(--winter-gold)"/>
+          <path d="M110 3 L114 13 L124 16 L114 19 L110 29 L106 19 L96 16 L106 13 Z" fill="var(--winter-gold)" opacity="0.9"/>
+          <g stroke="var(--winter-green)" stroke-width="1.1" stroke-linecap="round" transform="translate(220,0) scale(-1,1)">
+            <path d="M6 16 H34"/>
+            <path d="M12 16 L22 7"/>
+            <path d="M17 16 L29 5"/>
+            <path d="M22 16 L34 9"/>
+            <path d="M12 16 L19 25"/>
+            <path d="M17 16 L27 27"/>
+          </g>
+          <circle cx="191" cy="5" r="1.7" fill="var(--winter-gold)"/>
+          <circle cx="193" cy="27" r="1.7" fill="var(--winter-gold)"/>
+        </svg>
+      </div>
+      <!-- /SEASONAL -->
     </div>
     <div class="foot-col">
       <h5>Visit</h5>
