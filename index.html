@@ -20,6 +20,9 @@
 <meta name="twitter:image" content="https://www.eyeatelier.com/store-counter.jpeg">
 <meta name="theme-color" content="#1a1a17">
 
+<!-- SEASONAL: WINTER/HOLIDAY ACCENT — remove in January -->
+<link rel="preload" as="image" href="holiday-hero-2026.webp" fetchpriority="high">
+<!-- /SEASONAL -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=Jost:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
@@ -769,17 +772,16 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
 .visit-wrap > .wrap { position: relative; z-index: 1; }
 
 /* -- Winter Hero (December takeover): photo + text/buttons only -- */
-.winter-hero { position: relative; min-height: 88vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.winter-hero { position: relative; min-height: 94vh; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
 .winter-hero-media { position: absolute; inset: 0; z-index: 0; }
-.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) brightness(0.68) contrast(1.04); }
-.winter-hero-veil { position: absolute; inset: 0; background: linear-gradient(185deg, rgba(44,31,15,0.48) 0%, rgba(34,28,17,0.54) 42%, rgba(16,13,8,0.74) 100%); }
-.winter-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 24%, rgba(252,229,170,0.3) 0%, transparent 56%), radial-gradient(ellipse 60% 46% at 50% 64%, rgba(8,7,5,0.42) 0%, transparent 72%); }
-.winter-hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(70px,10vw,120px); text-align: center; color: var(--winter-cream); }
+.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 38%; }
+.winter-hero-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 72% at 50% 80%, rgba(12,9,5,0.74) 0%, rgba(12,9,5,0.45) 48%, transparent 78%); }
+.winter-hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(50px,7vw,80px); text-align: center; color: var(--winter-cream); }
 .winter-hero-edition { font-family:'Jost',sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(243,234,217,0.55); margin-bottom: 30px; line-height: 1.8; }
-.winter-hero-eyebrow { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-gold); margin: 0 0 22px; }
-.winter-hero-title { font-family:'Bodoni Moda',serif; font-weight: 400; font-size: clamp(42px, 6.6vw, 94px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 0 26px; }
+.winter-hero-eyebrow { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-gold); margin: 0 0 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+.winter-hero-title { font-family:'Bodoni Moda',serif; font-weight: 400; font-size: clamp(42px, 6.6vw, 94px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 0 22px; text-shadow: 0 4px 24px rgba(0,0,0,0.55); }
 .winter-hero-title em { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; color: var(--winter-gold); }
-.winter-hero-sub { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,20px); line-height: 1.6; color: rgba(243,234,217,0.82); max-width: 48ch; margin: 0 auto clamp(38px,5vw,54px); }
+.winter-hero-sub { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,20px); line-height: 1.6; color: rgba(243,234,217,0.92); max-width: 48ch; margin: 0 auto clamp(32px,4vw,44px); text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
 .winter-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .winter-hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 17px 38px; background: var(--winter-gold); color: var(--winter-ink); border: 1px solid var(--winter-gold); border-radius: 999px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.25s ease, color 0.25s ease; }
 .winter-hero-cta:hover { background: transparent; color: var(--winter-gold); }
@@ -787,8 +789,9 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
 .winter-hero-link:hover { background: rgba(243,234,217,0.1); border-color: var(--winter-cream); }
 
 @media (max-width: 960px) {
-  .winter-hero { min-height: 80vh; }
-  .winter-hero-inner { padding: 78px var(--pad) 56px; }
+  .winter-hero { min-height: 86vh; }
+  .winter-hero-media img { object-position: 46% 32%; }
+  .winter-hero-inner { padding: 78px var(--pad) 48px; }
 }
 /* ================================================================
    END SEASONAL — DECEMBER HOLIDAY TAKEOVER
@@ -882,12 +885,10 @@ END ORIGINAL HERO -->
 <!-- SEASONAL: WINTER HERO TAKEOVER — remove this entire section in January -->
 <section class="winter-hero" id="top" aria-label="Eye Atelier — holiday 2026">
   <div class="winter-hero-media" aria-hidden="true">
-    <img src="store-counter.jpeg" alt="" loading="eager">
+    <img src="holiday-hero-2026.webp" alt="Eye Atelier boutique decorated for the holidays, with a lit Christmas tree, garland, gift boxes and a menorah along the eyewear displays" loading="eager" fetchpriority="high" width="1672" height="941">
     <div class="winter-hero-veil"></div>
-    <div class="winter-hero-glow"></div>
   </div>
   <div class="winter-hero-inner">
-    <div class="winter-hero-edition">Vol. I &nbsp;·&nbsp; No. 02<br>Holiday / Winter MMXXVI</div>
     <p class="winter-hero-eyebrow">Eye Atelier · Old Bridge, NJ</p>
     <h1 class="winter-hero-title">A Season to <em>See</em> Beautifully.</h1>
     <p class="winter-hero-sub">Celebrate the holidays. Discover exceptional gifts. Welcome the New Year in style.</p>
