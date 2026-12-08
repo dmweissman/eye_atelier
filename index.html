@@ -820,6 +820,47 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
   .winter-hero-media img { object-position: 46% 32%; }
   .winter-hero-inner { padding: 78px var(--pad) 48px; }
 }
+
+/* -- Photographic garland borders, left/right page edges, from just
+      below the hero through the end of "Pay a Visit". Applied as
+      background-image layers (not overlay elements), so they always
+      sit behind each section's own text/photos/video — nothing can
+      ever be obstructed. The promo video is intentionally skipped:
+      it's edge-to-edge with no gutter, so a border there would sit
+      on top of the video; the pattern simply resumes right after it.
+      Because each section tiles the image independently, the
+      pattern restarts at each section boundary rather than running
+      as one unbroken column — a deliberate trade-off for guaranteed
+      non-obstruction. -- */
+body.winter-takeover { --border-w: clamp(10px, calc((100vw - 1440px) / 2), calc(var(--pad) - 10px)); }
+body.winter-takeover .experience-wrap,
+body.winter-takeover .brands-strip,
+body.winter-takeover #about,
+body.winter-takeover .areas-wrap,
+body.winter-takeover .kids-wrap,
+body.winter-takeover .network-wrap,
+body.winter-takeover .reviews-wrap,
+body.winter-takeover .visit-wrap {
+  background-image: url('holiday-border-left.webp'), url('holiday-border-right.webp');
+  background-repeat: repeat-y, repeat-y;
+  background-position: top left, top right;
+  background-size: var(--border-w) auto, var(--border-w) auto;
+}
+@media (max-width: 960px) {
+  body.winter-takeover { --border-w: clamp(8px, 2vw, 20px); }
+}
+@media (max-width: 640px) {
+  body.winter-takeover .experience-wrap,
+  body.winter-takeover .brands-strip,
+  body.winter-takeover #about,
+  body.winter-takeover .areas-wrap,
+  body.winter-takeover .kids-wrap,
+  body.winter-takeover .network-wrap,
+  body.winter-takeover .reviews-wrap,
+  body.winter-takeover .visit-wrap {
+    background-image: none;
+  }
+}
 /* ================================================================
    END SEASONAL — DECEMBER HOLIDAY TAKEOVER
    ================================================================ */
