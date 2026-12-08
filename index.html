@@ -724,6 +724,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       hero renders again (keep the markup inside, delete only the
       <!-- and --> lines around it).
    4. Remove class="winter-takeover" from <body>.
+   5. In "Pay a Visit", delete the "WINTER STOREFRONT PHOTO" block
+      and remove the HTML comment wrapper around the "ORIGINAL
+      STOREFRONT PHOTO, PRESERVED FOR JANUARY RESTORE" block the
+      same way (keep its markup, delete only the <!-- and --> lines).
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
@@ -778,6 +782,29 @@ body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
   pointer-events: none; z-index: 0;
 }
 .visit-wrap > .wrap { position: relative; z-index: 1; }
+
+/* -- "Pay a Visit": rich evergreen background + gold accents + the
+      larger winter storefront photo, replacing the section's plain
+      dark/cream-glow look for December -- */
+body.winter-takeover .visit-wrap { background: #16261d; }
+body.winter-takeover .visit-wrap::before { display: none; }
+body.winter-takeover .visit-wrap .section-head { border-color: rgba(185,147,92,0.3); }
+body.winter-takeover .visit-wrap .section-head .num,
+body.winter-takeover .visit-wrap .section-head .tag { color: var(--winter-gold); }
+body.winter-takeover .visit-grid { grid-template-columns: 1.85fr 1fr; }
+body.winter-takeover .info-row { border-top-color: rgba(185,147,92,0.22); }
+body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,92,0.22); }
+.visit-map.visit-map-winter { aspect-ratio: 3 / 2; border-color: rgba(185,147,92,0.5); box-shadow: 0 50px 100px -25px rgba(0,0,0,0.55); }
+.visit-map.visit-map-winter img { filter: none; }
+@media (max-width: 960px) {
+  body.winter-takeover .visit-grid { grid-template-columns: 1fr; }
+  .visit-map.visit-map-winter {
+    aspect-ratio: 3 / 2;
+    width: calc(100% + 2 * var(--pad));
+    margin-left: calc(-1 * var(--pad));
+    margin-right: calc(-1 * var(--pad));
+  }
+}
 
 /* -- Winter Hero (December takeover): photo + text/buttons only -- */
 .winter-hero { position: relative; min-height: 94vh; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
@@ -1159,10 +1186,22 @@ END ORIGINAL HERO -->
       <div class="tag">Old Bridge · NJ</div>
     </div>
     <div class="visit-grid">
+      <!-- SEASONAL: ORIGINAL STOREFRONT PHOTO, PRESERVED FOR JANUARY
+           RESTORE. To restore in January: delete the "WINTER
+           STOREFRONT PHOTO" block below, then delete just this
+           comment's opening line above and the "END ORIGINAL
+           STOREFRONT PHOTO" closing line below.
       <div class="visit-map">
         <img src="storefront-exterior.jpg" alt="The Eye Atelier storefront at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ">
         <span class="visit-map-url">eyeatelier.com</span>
       </div>
+      END ORIGINAL STOREFRONT PHOTO -->
+
+      <!-- SEASONAL: WINTER STOREFRONT PHOTO — remove in January -->
+      <div class="visit-map visit-map-winter">
+        <img src="visit-winter-2026.webp" alt="The Eye Atelier storefront at The Shoppes at Old Bridge decorated for the holidays, with snow, garland, lit Christmas trees and the illuminated Eye Atelier sign" width="1536" height="1024" loading="lazy">
+      </div>
+      <!-- /SEASONAL -->
 
       <div class="visit-info">
         <div class="info-row">
