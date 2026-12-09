@@ -839,21 +839,41 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
       section boundary. Each wrapped section gets extra side padding
       (--border-inset) so its own text/photos/video/video-button
       never enters the border's width in the first place — nothing
-      relies on z-index to avoid obstruction. -- */
+      relies on z-index to avoid obstruction.
+
+      Each strip layers two images: holiday-border-accent-*.webp (a
+      distinct pinecone/berry/ornament cluster, cropped from the
+      original supplied photos, repeating sparsely on a tall 1600px
+      unit so it reads as an occasional accent, not a mechanical
+      repeat) over holiday-border-tile-*.webp (a seamlessly
+      mirror-tiled 1000px pine+ribbon unit built from a clean section
+      of the same source photos — the source garland tapers to
+      nothing at its own top/bottom, so a straight repeat of the
+      whole image left a visible gap at every seam; mirroring a
+      shorter dense interior segment removes that gap entirely, since
+      the mirrored seam matches itself pixel-for-pixel). -- */
 body.winter-takeover {
-  --border-w2: clamp(100px, 10.5vw, 180px);
-  --border-inset: calc(var(--border-w2) + 18px);
+  --border-w2: clamp(140px, 13.5vw, 216px);
+  --border-inset: calc(var(--border-w2) + 24px);
 }
 .winter-border-frame { position: relative; }
 .winter-border-frame .wb-strip {
   position: absolute; top: 0; bottom: 0;
   width: var(--border-w2);
-  background-repeat: repeat-y;
-  background-size: var(--border-w2) auto;
+  background-repeat: repeat-y, repeat-y;
+  background-size: var(--border-w2) auto, var(--border-w2) auto;
   pointer-events: none;
 }
-.winter-border-frame .wb-strip.left { left: 0; background-image: url('holiday-border-left.webp'); background-position: top left; }
-.winter-border-frame .wb-strip.right { right: 0; background-image: url('holiday-border-right.webp'); background-position: top right; }
+.winter-border-frame .wb-strip.left {
+  left: 0;
+  background-image: url('holiday-border-accent-left.webp'), url('holiday-border-tile-left.webp');
+  background-position: top left, top left;
+}
+.winter-border-frame .wb-strip.right {
+  right: 0;
+  background-image: url('holiday-border-accent-right.webp'), url('holiday-border-tile-right.webp');
+  background-position: top right, top right;
+}
 
 body.winter-takeover .promo-video-wrap,
 body.winter-takeover .experience-wrap,
@@ -869,7 +889,7 @@ body.winter-takeover .visit-wrap > .wrap {
 }
 
 @media (max-width: 960px) {
-  body.winter-takeover { --border-w2: clamp(40px, 6vw, 70px); --border-inset: calc(var(--border-w2) + 14px); }
+  body.winter-takeover { --border-w2: clamp(60px, 8vw, 100px); --border-inset: calc(var(--border-w2) + 18px); }
 }
 @media (max-width: 640px) {
   .winter-border-frame .wb-strip { display: none; }
