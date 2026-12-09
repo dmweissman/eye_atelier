@@ -728,11 +728,6 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       and remove the HTML comment wrapper around the "ORIGINAL
       STOREFRONT PHOTO, PRESERVED FOR JANUARY RESTORE" block the
       same way (keep its markup, delete only the <!-- and --> lines).
-   6. Delete the opening <div class="winter-border-frame"> tag right
-      before "PROMO VIDEO" and its matching closing </div> right
-      after "Pay a Visit" closes (which also removes the two .wb-strip
-      divs at the end of it) — everything in between (Promo Video
-      through Pay a Visit) stays exactly as it is, just unwrapped.
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
@@ -834,86 +829,6 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
   .winter-hero-inner { padding: 78px var(--pad) 48px; }
 }
 
-/* -- Photographic garland borders: ONE continuous wrapper
-      (.winter-border-frame) running from just below the hero
-      through the end of "Pay a Visit", pinned to the true browser
-      edges — not positioned independently per section. The two
-      strips are the wrapper's last children, so per normal CSS
-      stacking (positioned elements paint after static in-flow
-      siblings) they paint above every wrapped section's own flat
-      background, with that section's own color showing through the
-      images' transparent areas — giving one unbroken, correctly
-      tinted garland rather than a pattern that resets at every
-      section boundary. Each wrapped section gets extra side padding
-      (--border-inset) so its own text/photos/video/video-button
-      never enters the border's width in the first place — nothing
-      relies on z-index to avoid obstruction.
-
-      Each strip layers two images: holiday-border-accent-*.webp (a
-      distinct pinecone/berry/ornament cluster, cropped from the
-      original supplied photos, repeating sparsely on a tall 1600px
-      unit so it reads as an occasional accent, not a mechanical
-      repeat) over holiday-border-tile-*.webp (a seamlessly
-      mirror-tiled 1000px pine+ribbon unit built from a clean section
-      of the same source photos — the source garland tapers to
-      nothing at its own top/bottom, so a straight repeat of the
-      whole image left a visible gap at every seam; mirroring a
-      shorter dense interior segment removes that gap entirely, since
-      the mirrored seam matches itself pixel-for-pixel). -- */
-body.winter-takeover {
-  --border-w2: clamp(140px, 13.5vw, 216px);
-  --border-inset: calc(var(--border-w2) + 24px);
-}
-.winter-border-frame { position: relative; }
-.winter-border-frame .wb-strip {
-  position: absolute; top: 0; bottom: 0;
-  width: var(--border-w2);
-  background-repeat: repeat-y, repeat-y;
-  background-size: var(--border-w2) auto, var(--border-w2) auto;
-  pointer-events: none;
-}
-.winter-border-frame .wb-strip.left {
-  left: 0;
-  background-image: url('holiday-border-accent-left.webp'), url('holiday-border-tile-left.webp');
-  background-position: top left, top left;
-}
-.winter-border-frame .wb-strip.right {
-  right: 0;
-  background-image: url('holiday-border-accent-right.webp'), url('holiday-border-tile-right.webp');
-  background-position: top right, top right;
-}
-
-body.winter-takeover .promo-video-wrap,
-body.winter-takeover .experience-wrap,
-body.winter-takeover .brands-strip,
-body.winter-takeover #about,
-body.winter-takeover .areas-wrap,
-body.winter-takeover .kids-inner,
-body.winter-takeover .network-wrap,
-body.winter-takeover .reviews-wrap,
-body.winter-takeover .visit-wrap > .wrap {
-  padding-left: var(--border-inset);
-  padding-right: var(--border-inset);
-}
-
-@media (max-width: 960px) {
-  body.winter-takeover { --border-w2: clamp(60px, 8vw, 100px); --border-inset: calc(var(--border-w2) + 18px); }
-}
-@media (max-width: 640px) {
-  .winter-border-frame .wb-strip { display: none; }
-  body.winter-takeover .promo-video-wrap,
-  body.winter-takeover .experience-wrap,
-  body.winter-takeover .brands-strip,
-  body.winter-takeover #about,
-  body.winter-takeover .areas-wrap,
-  body.winter-takeover .kids-inner,
-  body.winter-takeover .network-wrap,
-  body.winter-takeover .reviews-wrap,
-  body.winter-takeover .visit-wrap > .wrap {
-    padding-left: var(--pad);
-    padding-right: var(--pad);
-  }
-}
 /* ================================================================
    END SEASONAL — DECEMBER HOLIDAY TAKEOVER
    ================================================================ */
@@ -1021,9 +936,6 @@ END ORIGINAL HERO -->
 </section>
 <!-- /SEASONAL -->
 
-<!-- SEASONAL: WINTER GARLAND BORDER FRAME — remove in January (see
-     instructions at the top of the CSS block above) -->
-<div class="winter-border-frame">
 <!-- PROMO VIDEO -->
 <section class="promo-video-wrap" aria-label="Eye Atelier promotional video">
   <div class="promo-video-tag">Eye Atelier</div>
@@ -1333,10 +1245,6 @@ END ORIGINAL HERO -->
     </div>
   </div>
 </section>
-  <div class="wb-strip left" aria-hidden="true"></div>
-  <div class="wb-strip right" aria-hidden="true"></div>
-</div>
-<!-- /SEASONAL -->
 
 <!-- FOOTER -->
 <footer>
