@@ -720,6 +720,11 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       and remove the HTML comment wrapper around the "ORIGINAL
       STOREFRONT PHOTO, PRESERVED FOR JANUARY RESTORE" block the
       same way (keep its markup, delete only the <!-- and --> lines).
+   6. Delete the opening <div class="winter-border-frame"> tag and
+      the <div class="wb-bg">...</div> block right after it (before
+      "PROMO VIDEO"), and its matching closing </div> right after
+      "Pay a Visit" closes — everything in between stays exactly as
+      it is, just unwrapped.
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
@@ -819,6 +824,86 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
   .winter-hero { min-height: 86vh; }
   .winter-hero-media img { object-position: 46% 32%; }
   .winter-hero-inner { padding: 78px var(--pad) 48px; }
+}
+
+/* -- Photographic holiday background (3 approved full-width images,
+      stacked in sequence: landscape, tall ivory, ivory-to-evergreen)
+      running from just below the hero through "Pay a Visit". Sits
+      as a single z-index:-1 layer behind the wrapped sections, which
+      have their own background-color turned transparent so it shows
+      through at the edges, with extra side padding so text stays in
+      the open ivory center. Promo Video and "Pay a Visit" keep their
+      own opaque backgrounds untouched (video dimensions preserved;
+      the ivory-to-evergreen image's own fade is chosen to blend into
+      Visit's existing dark evergreen at the handoff). Combined
+      natural height of the three images (~7438px at 1440px wide)
+      slightly exceeds the wrapped span (~6750px), so the wrapper
+      clips the small remainder — it lands inside the already-dark
+      bottom portion of the third image, right at the top of Visit,
+      so nothing visible is lost. -- */
+.winter-border-frame { position: relative; overflow: hidden; z-index: 0; }
+.wb-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.wb-bg img { width: 100%; height: auto; display: block; }
+.wb-bg img:nth-child(1) {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
+  mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
+}
+.wb-bg img:nth-child(2) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
+}
+.wb-bg img:nth-child(3) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
+}
+
+body.winter-takeover {
+  /* Measured the worst-case inward branch/ornament reach across all
+     three supplied images (a vw-based value scales correctly at any
+     viewport since the image itself always renders at 100% width):
+     image 1 ~15%, image 2 ~24% (its widest berry/pinecone clusters),
+     image 3 ~22.5%. Using 25vw covers the worst case with a small
+     safety margin so text never touches a branch tip. */
+  --bg-border-inset: clamp(110px, 25vw, 380px);
+}
+body.winter-takeover .experience-wrap,
+body.winter-takeover .brands-strip,
+body.winter-takeover #about,
+body.winter-takeover .areas-wrap,
+body.winter-takeover .kids-wrap,
+body.winter-takeover .network-wrap,
+body.winter-takeover .reviews-wrap {
+  background: transparent;
+}
+body.winter-takeover .experience-wrap,
+body.winter-takeover .brands-strip,
+body.winter-takeover #about,
+body.winter-takeover .areas-wrap,
+body.winter-takeover .kids-inner,
+body.winter-takeover .network-wrap,
+body.winter-takeover .reviews-wrap {
+  padding-left: var(--bg-border-inset);
+  padding-right: var(--bg-border-inset);
+}
+
+@media (max-width: 640px) {
+  .wb-bg { display: none; }
+  body.winter-takeover .experience-wrap { background: var(--bg-deep); }
+  body.winter-takeover .brands-strip { background: var(--bg-deep); }
+  body.winter-takeover .areas-wrap { background: var(--bg-deep); }
+  body.winter-takeover .kids-wrap { background: #fdfaf2; }
+  body.winter-takeover .network-wrap { background: var(--bg-deep); }
+  body.winter-takeover .reviews-wrap { background: var(--bg); }
+  body.winter-takeover .experience-wrap,
+  body.winter-takeover .brands-strip,
+  body.winter-takeover #about,
+  body.winter-takeover .areas-wrap,
+  body.winter-takeover .kids-inner,
+  body.winter-takeover .network-wrap,
+  body.winter-takeover .reviews-wrap {
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
 }
 
 /* ================================================================
@@ -928,6 +1013,14 @@ END ORIGINAL HERO -->
 </section>
 <!-- /SEASONAL -->
 
+<!-- SEASONAL: WINTER PHOTOGRAPHIC BACKGROUND FRAME — remove in
+     January (see instructions at the top of the CSS block above) -->
+<div class="winter-border-frame">
+  <div class="wb-bg" aria-hidden="true">
+    <img src="holiday-bg-1-landscape.webp" alt="" width="1536" height="1024">
+    <img src="holiday-bg-2-ivory.webp" alt="" width="667" height="2000">
+    <img src="holiday-bg-3-evergreen.webp" alt="" width="1024" height="1536">
+  </div>
 <!-- PROMO VIDEO -->
 <section class="promo-video-wrap" aria-label="Eye Atelier promotional video">
   <div class="promo-video-tag">Eye Atelier</div>
@@ -1237,6 +1330,8 @@ END ORIGINAL HERO -->
     </div>
   </div>
 </section>
+</div>
+<!-- /SEASONAL -->
 
 <!-- FOOTER -->
 <footer>
