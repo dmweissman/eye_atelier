@@ -523,6 +523,9 @@
       unwrapped.
    5. In the About section, delete the "WINTER: TITANS PLAYER PHOTO"
       block and the "TITANS PARTNER BADGE" block.
+   6. In the Visit section, delete the "WINTER STOREFRONT PHOTO" block,
+      then delete the "ORIGINAL STOREFRONT PHOTO" comment wrapper
+      around the original photo block (keep its markup).
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
@@ -658,6 +661,23 @@ body.titans-winter .foot-col .social-icons a:hover { color: var(--winter-gold); 
 .titans-badge { position: absolute; left: 16px; bottom: 16px; background: rgba(11,11,12,0.76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(185,147,92,0.5); border-radius: 8px; padding: 10px 18px; }
 .titans-badge b { display: block; font-family: 'Bodoni Moda', serif; font-size: 18px; letter-spacing: 0.03em; color: #fff; line-height: 1.1; }
 .titans-badge span { display: block; font-family: 'Jost', sans-serif; font-size: 8.5px; letter-spacing: 0.17em; text-transform: uppercase; color: var(--winter-gold); margin-top: 4px; }
+
+/* -- "Plan your visit": same rich evergreen background, gold accents,
+      and larger winter storefront photo as the homepage's December
+      "Pay a Visit" section -- */
+body.titans-winter .visit { background: #16261d; }
+body.titans-winter .visit .kicker { color: var(--winter-gold); }
+body.titans-winter .visit .kicker::before { background: var(--winter-gold); }
+body.titans-winter .visit-row { border-top-color: rgba(185,147,92,0.22); }
+body.titans-winter .visit-row:last-of-type { border-bottom-color: rgba(185,147,92,0.22); }
+body.titans-winter .map-frame { aspect-ratio: 3/2; border-color: rgba(185,147,92,0.5); box-shadow: 0 50px 100px -25px rgba(0,0,0,0.55); }
+body.titans-winter .map-frame img { filter: none; }
+@media (min-width: 961px) {
+  body.titans-winter .visit-grid { grid-template-columns: 1.85fr 1fr; }
+}
+@media (max-width: 960px) {
+  body.titans-winter .map-frame { aspect-ratio: 3/2; }
+}
 /* ================================================================
    END SEASONAL — FIRE & ICE DECEMBER EDITION
    ================================================================ */
@@ -877,10 +897,22 @@ END ORIGINAL HERO -->
     <p class="kicker reveal">Visit Eye Atelier</p>
     <h2 class="block-title reveal reveal-1">Plan your <em>visit</em>.</h2>
     <div class="visit-grid">
+      <!-- SEASONAL: ORIGINAL STOREFRONT PHOTO, PRESERVED FOR JANUARY
+           RESTORE. To restore in January: delete the "WINTER
+           STOREFRONT PHOTO" block below, then delete just this
+           comment's opening line above and the "END ORIGINAL
+           STOREFRONT PHOTO" closing line below.
       <div class="map-frame reveal reveal-1">
         <img src="storefront-exterior.jpg" alt="The Eye Atelier storefront, 3849 US-9, Old Bridge, NJ">
         <span class="visit-map-url">eyeatelier.com</span>
       </div>
+      END ORIGINAL STOREFRONT PHOTO -->
+
+      <!-- SEASONAL: WINTER STOREFRONT PHOTO — remove in January -->
+      <div class="map-frame reveal reveal-1">
+        <img src="visit-winter-2026.webp" alt="The Eye Atelier storefront at The Shoppes at Old Bridge decorated for the holidays, with snow, garland, lit Christmas trees and the illuminated Eye Atelier sign" width="1536" height="1024" loading="eager">
+      </div>
+      <!-- /SEASONAL -->
       <div class="visit-rows reveal reveal-2">
         <div class="visit-row">
           <div class="label">Visit Eye Atelier</div>
