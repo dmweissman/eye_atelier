@@ -933,13 +933,17 @@ body.winter-takeover #about {
 }
 
 @media (max-width: 640px) {
-  .wb-bg { display: none; }
-  body.winter-takeover .experience-wrap { background: var(--bg-deep); }
-  body.winter-takeover .brands-strip { background: var(--bg-deep); }
-  body.winter-takeover .areas-wrap { background: var(--bg-deep); }
-  body.winter-takeover .kids-wrap { background: #fdfaf2; }
-  body.winter-takeover .network-wrap { background: var(--bg-deep); }
-  body.winter-takeover .reviews-wrap { background: var(--bg); }
+  /* Keep the photo visible but softly tinted behind each section's
+     own color, at full-bleed width (no side inset) — the decorations
+     stay visible without narrowing the content like the desktop
+     side-border treatment would. */
+  body.winter-takeover .experience-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover .brands-strip { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover #about { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover .areas-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover .kids-wrap { background: color-mix(in srgb, #fdfaf2 86%, transparent); }
+  body.winter-takeover .network-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover .reviews-wrap { background: color-mix(in srgb, var(--bg) 86%, transparent); }
   body.winter-takeover .experience-wrap,
   body.winter-takeover .brands-strip,
   body.winter-takeover #about,

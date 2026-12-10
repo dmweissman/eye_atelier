@@ -639,10 +639,16 @@ body.titans-winter .foot-col a:hover,
 body.titans-winter .foot-col .social-icons a:hover { color: var(--winter-gold); }
 
 @media (max-width: 640px) {
-  .wb-bg { display: none; }
-  body.titans-winter .offers { background: var(--bg-deep); }
-  body.titans-winter .kids { background: var(--bg-deep); }
-  body.titans-winter .faq { background: var(--bg-deep); }
+  /* Keep the photo visible but softly tinted behind each section's
+     own color, at full-bleed width (no side inset) — the decorations
+     stay visible without narrowing the content like the desktop
+     side-border treatment would. */
+  body.titans-winter .about { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+  body.titans-winter .offers { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.titans-winter .brands { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+  body.titans-winter .lens { background: color-mix(in srgb, var(--bg) 86%, transparent); }
+  body.titans-winter .kids { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.titans-winter .faq { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
   body.titans-winter section.block.about,
   body.titans-winter section.block.offers,
   body.titans-winter section.block.brands,
