@@ -733,12 +733,15 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       "PROMO VIDEO"), and its matching closing </div> right after
       "Pay a Visit" closes — everything in between stays exactly as
       it is, just unwrapped.
+   7. Delete the "HOLIDAY PROMOTION" section (between the hero and
+      the photographic background frame).
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
   --winter-glow: rgba(252, 244, 222, 0.55);
   --winter-ink: #14130f;
   --winter-cream: #f3ead9;
+  --winter-evergreen: #16261d;
 }
 
 /* -- Site-wide warmth: ivory-tinted backgrounds, gilded numerals,
@@ -832,6 +835,34 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
   .winter-hero { min-height: 86vh; }
   .winter-hero-media img { object-position: 46% 32%; }
   .winter-hero-inner { padding: 78px var(--pad) 48px; }
+}
+
+/* -- Holiday Promotion: dark evergreen / gold / ivory, between the
+      hero and the promo video. Sophisticated and compact — no
+      pop-ups, motion or countdowns. -- */
+.holiday-promo { background: var(--winter-evergreen); color: var(--winter-cream); padding: clamp(56px,8vw,96px) var(--pad); }
+.holiday-promo-inner { max-width: 880px; margin: 0 auto; text-align: center; }
+.holiday-promo-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-gold); margin: 0 0 18px; }
+.holiday-promo-title { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 0 0 14px; }
+.holiday-promo-title em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; color: var(--winter-gold); }
+.holiday-promo-sub { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(15px,1.6vw,19px); color: rgba(243,234,217,0.82); margin: 0 0 clamp(36px,5vw,56px); }
+.holiday-promo-offers { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin: 0 auto; max-width: 620px; }
+.holiday-offer-divider { width: 64px; height: 1px; background: rgba(185,147,92,0.4); margin: 0 auto; }
+.holiday-offer-pct { font-family: 'Bodoni Moda', serif; font-size: clamp(30px,4vw,42px); color: var(--winter-gold); line-height: 1; }
+.holiday-offer-pct span { font-size: 0.5em; letter-spacing: 0.1em; margin-left: 4px; }
+.holiday-offer-label { font-family: 'Jost', sans-serif; font-size: 15px; letter-spacing: 0.02em; color: var(--winter-cream); margin-top: 8px; }
+.holiday-offer-note { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243,234,217,0.55); margin-top: 6px; }
+.holiday-promo-valid { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--winter-gold); margin: clamp(28px,4vw,40px) 0 10px; }
+.holiday-promo-disclaimer { font-family: 'Jost', sans-serif; font-size: 11.5px; line-height: 1.7; color: rgba(243,234,217,0.5); max-width: 56ch; margin: 0 auto; }
+.holiday-promo-rule { width: 1px; height: 54px; background: linear-gradient(to bottom, transparent, rgba(185,147,92,0.55), transparent); margin: clamp(44px,6vw,64px) auto; }
+.holiday-fsa-title { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(22px,2.6vw,30px); margin: 0 0 14px; }
+.holiday-fsa-copy { font-family: 'Jost', sans-serif; font-size: 15px; line-height: 1.7; color: rgba(243,234,217,0.85); max-width: 54ch; margin: 0 auto 12px; }
+.holiday-fsa-note { font-family: 'Jost', sans-serif; font-size: 12.5px; line-height: 1.6; color: rgba(243,234,217,0.55); max-width: 54ch; margin: 0 auto clamp(26px,3.5vw,32px); }
+.holiday-fsa-cta { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: var(--winter-gold); color: var(--winter-ink); border: 1px solid var(--winter-gold); border-radius: 999px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; transition: background 0.25s ease, color 0.25s ease; }
+.holiday-fsa-cta:hover { background: transparent; color: var(--winter-cream); }
+@media (min-width: 640px) {
+  .holiday-promo-offers { grid-template-columns: 1fr auto 1fr; gap: 36px; }
+  .holiday-offer-divider { width: 1px; height: 64px; margin: 0; }
 }
 
 /* -- Photographic holiday background (3 approved full-width images,
@@ -1017,6 +1048,37 @@ END ORIGINAL HERO -->
       <a href="tel:+17326968933" class="winter-hero-cta js-exam-cta">Schedule an Eye Exam</a>
       <a href="#brands" class="winter-hero-link">Explore the Collection ↓</a>
     </div>
+  </div>
+</section>
+<!-- /SEASONAL -->
+
+<!-- SEASONAL: HOLIDAY PROMOTION — remove in January -->
+<section class="holiday-promo" aria-label="Holiday promotions">
+  <div class="holiday-promo-inner">
+    <p class="holiday-promo-eyebrow">Limited Time</p>
+    <h2 class="holiday-promo-title">The Season of <em>Giving</em></h2>
+    <p class="holiday-promo-sub">Celebrate the holidays. See the New Year beautifully.</p>
+    <div class="holiday-promo-offers">
+      <div class="holiday-offer">
+        <div class="holiday-offer-pct">15&ndash;30% <span>OFF</span></div>
+        <div class="holiday-offer-label">Designer Frames &amp; Sunglasses</div>
+        <div class="holiday-offer-note">Participating brands</div>
+      </div>
+      <div class="holiday-offer-divider" aria-hidden="true"></div>
+      <div class="holiday-offer">
+        <div class="holiday-offer-pct">30&ndash;50% <span>OFF</span></div>
+        <div class="holiday-offer-label">Prescription Lenses</div>
+      </div>
+    </div>
+    <p class="holiday-promo-valid">Through December 31, 2026.</p>
+    <p class="holiday-promo-disclaimer">Brand exclusions and restrictions apply. Cannot be combined with insurance benefits or any other offer. See store for details.</p>
+
+    <div class="holiday-promo-rule" aria-hidden="true"></div>
+
+    <h3 class="holiday-fsa-title">Don&rsquo;t Let Your FSA Benefits Go to Waste.</h3>
+    <p class="holiday-fsa-copy">Put your eligible FSA and HSA funds toward prescription eyewear, prescription sunglasses and eye exams.</p>
+    <p class="holiday-fsa-note">Check your FSA spending deadline. HSA funds generally carry over into the new year.</p>
+    <a href="#visit" class="holiday-fsa-cta">Visit Our Boutique</a>
   </div>
 </section>
 <!-- /SEASONAL -->
