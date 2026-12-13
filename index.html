@@ -1608,6 +1608,18 @@ END ORIGINAL HERO -->
       promoSoundBtn.setAttribute('aria-pressed', String(willUnmute));
       promoSoundBtn.setAttribute('aria-label', willUnmute ? 'Turn sound off' : 'Turn sound on');
     });
+    if ('IntersectionObserver' in window) {
+      const promoVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            promoVideo.play().catch(() => {});
+          } else {
+            promoVideo.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      promoVideoObserver.observe(promoVideo);
+    }
   }
 
   // SEASONAL: Toby's holiday video — sound toggle + pause offscreen (remove in January)
