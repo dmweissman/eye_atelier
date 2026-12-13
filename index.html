@@ -327,19 +327,21 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   .hero-image .caption { position:absolute; bottom:18px; right:18px; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#fff; text-align:right; }
 
   /* PROMO VIDEO */
-  .promo-video-wrap { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; }
+  .promo-video-wrap { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; cursor:pointer; }
   .promo-video { width:100%; height:100%; object-fit:cover; display:block; }
   .promo-video-tag { position:absolute; top:20px; left:var(--pad); background:var(--bg); padding:8px 14px; font-size:10px; letter-spacing:0.24em; text-transform:uppercase; z-index:2; }
-  .promo-video-sound {
-    position:absolute; bottom:24px; right:var(--pad); z-index:2;
+  .promo-video-sound, .promo-video-expand {
+    position:absolute; bottom:24px; z-index:2;
     width:46px; height:46px; border-radius:50%;
     background:rgba(10,9,7,0.45); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     border:1px solid rgba(255,255,255,0.4); color:#fff;
     display:flex; align-items:center; justify-content:center; cursor:pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
   }
-  .promo-video-sound:hover { background:rgba(10,9,7,0.7); border-color:rgba(255,255,255,0.7); }
-  .promo-video-sound svg { width:18px; height:18px; }
+  .promo-video-sound { right:var(--pad); }
+  .promo-video-expand { left:var(--pad); }
+  .promo-video-sound:hover, .promo-video-expand:hover { background:rgba(10,9,7,0.7); border-color:rgba(255,255,255,0.7); }
+  .promo-video-sound svg, .promo-video-expand svg { width:18px; height:18px; }
   .promo-video-sound .icon-muted { display:block; }
   .promo-video-sound .icon-on { display:none; }
   .promo-video-sound[aria-pressed="true"] .icon-muted { display:none; }
@@ -347,7 +349,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   @media (max-width: 640px) {
     .promo-video-wrap { aspect-ratio: 4/5; }
     .promo-video-tag { top:14px; padding:6px 10px; font-size:9px; }
-    .promo-video-sound { bottom:16px; width:40px; height:40px; }
+    .promo-video-sound, .promo-video-expand { bottom:16px; width:40px; height:40px; }
   }
 
   /* FEATURED BRANDS */
@@ -740,6 +742,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       <script> near the bottom of the page (sound toggle + pause
       offscreen), and delete holiday-video-2026.mp4 and
       holiday-video-poster.jpg.
+   9. Delete the line `wireVideoFullscreenClick('.holiday-video-wrap',
+      holidayVideo, '.holiday-video-sound');` right after it — the
+      click-to-fullscreen feature itself is permanent and stays for
+      the regular promo video, only this one line is holiday-specific.
    ================================================================ */
 :root {
   --winter-gold: #b9935c;
@@ -874,18 +880,20 @@ body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,
 .holiday-promo-left { width: 100%; max-width: 420px; margin: 0 auto; }
 .holiday-promo-left .holiday-promo-offers { max-width: none; }
 .holiday-video-col { width: 100%; max-width: 300px; margin: 0 auto; }
-.holiday-video-wrap { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 14px; background: #000; border: 1px solid rgba(185,147,92,0.35); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.6); }
+.holiday-video-wrap { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 14px; background: #000; border: 1px solid rgba(185,147,92,0.35); box-shadow: 0 30px 70px -20px rgba(0,0,0,0.6); cursor: pointer; }
 .holiday-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.holiday-video-sound {
-  position: absolute; bottom: 16px; right: 16px; z-index: 2;
+.holiday-video-sound, .holiday-video-expand {
+  position: absolute; bottom: 16px; z-index: 2;
   width: 42px; height: 42px; border-radius: 50%;
   background: rgba(10,9,7,0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(243,234,217,0.45); color: var(--winter-cream);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
-.holiday-video-sound:hover { background: rgba(10,9,7,0.75); border-color: var(--winter-gold); }
-.holiday-video-sound svg { width: 17px; height: 17px; }
+.holiday-video-sound { right: 16px; }
+.holiday-video-expand { left: 16px; }
+.holiday-video-sound:hover, .holiday-video-expand:hover { background: rgba(10,9,7,0.75); border-color: var(--winter-gold); }
+.holiday-video-sound svg, .holiday-video-expand svg { width: 17px; height: 17px; }
 .holiday-video-sound .icon-muted { display: block; }
 .holiday-video-sound .icon-on { display: none; }
 .holiday-video-sound[aria-pressed="true"] .icon-muted { display: none; }
@@ -1132,6 +1140,9 @@ END ORIGINAL HERO -->
             <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon><line x1="16" y1="9" x2="21" y2="14"></line><line x1="21" y1="9" x2="16" y2="14"></line></svg>
             <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon><path d="M16 8.5a4.5 4.5 0 0 1 0 7"></path><path d="M18.5 6a8 8 0 0 1 0 12"></path></svg>
           </button>
+          <button type="button" class="holiday-video-expand" id="holidayExpandBtn" aria-label="View full screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>
+          </button>
         </div>
       </div>
       <!-- /SEASONAL -->
@@ -1164,6 +1175,9 @@ END ORIGINAL HERO -->
   <button type="button" class="promo-video-sound" id="promoSoundBtn" aria-pressed="false" aria-label="Turn sound on">
     <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon><line x1="16" y1="9" x2="21" y2="14"></line><line x1="21" y1="9" x2="16" y2="14"></line></svg>
     <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon><path d="M16 8.5a4.5 4.5 0 0 1 0 7"></path><path d="M18.5 6a8 8 0 0 1 0 12"></path></svg>
+  </button>
+  <button type="button" class="promo-video-expand" id="promoExpandBtn" aria-label="View full screen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>
   </button>
 </section>
 
@@ -1645,6 +1659,31 @@ END ORIGINAL HERO -->
       holidayVideoObserver.observe(holidayVideo);
     }
   }
+
+  // Click-to-fullscreen for both promo videos (desktop + mobile)
+  function requestVideoFullscreen(video) {
+    if (video.requestFullscreen) { video.requestFullscreen(); }
+    else if (video.webkitRequestFullscreen) { video.webkitRequestFullscreen(); }
+    else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); }
+  }
+  function wireVideoFullscreenClick(wrapSelector, video, soundBtnSelector) {
+    const wrap = document.querySelector(wrapSelector);
+    if (!wrap || !video) return;
+    wrap.addEventListener('click', (e) => {
+      if (e.target.closest(soundBtnSelector)) return;
+      requestVideoFullscreen(video);
+    });
+  }
+  wireVideoFullscreenClick('.promo-video-wrap', promoVideo, '.promo-video-sound');
+  wireVideoFullscreenClick('.holiday-video-wrap', holidayVideo, '.holiday-video-sound');
+  // Show native controls only while a video is actually in fullscreen,
+  // so viewers can pause/seek/exit; hidden the rest of the time.
+  function syncFullscreenControls() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    [promoVideo, holidayVideo].forEach((v) => { if (v) v.controls = (fsEl === v); });
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenControls);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenControls);
 
   // Lightbox
   const lightbox = document.getElementById('lightbox');
