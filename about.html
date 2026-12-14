@@ -206,6 +206,9 @@
   /* TEAM — member with a real photo/video (e.g. "Meet Lee") */
   .team-photo-portrait { background: var(--bg-deep); }
   .team-photo-portrait img { object-position: top center; }
+  /* Anastasiia's intro footage is landscape (16:9), not portrait like
+     the others, so her card uses its native ratio instead of cropping it. */
+  .team-photo-landscape { aspect-ratio: 16 / 9; background: var(--bg-deep); }
   .team-video-cta {
     display: inline-flex; align-items: center; gap: 9px;
     align-self: center;
@@ -416,14 +419,7 @@
   </div>
 </section>
 
-<!-- MEET OUR TEAM
-     EDIT HERE — each .team-card is a placeholder until real headshots and
-     introduction videos are supplied. Swap the .team-photo-placeholder block
-     for an <img> or <video> (autoplay muted loop playsinline, same pattern
-     as the home page promo video). Names and bios intentionally not added
-     yet — add a name/role/bio block beneath .team-photo once real people
-     are ready to be introduced.
-======================================================================== -->
+<!-- MEET OUR TEAM -->
 <section class="about-section" id="team">
   <div class="team-head">
     <p class="eyebrow">Meet Our Team</p>
@@ -472,13 +468,12 @@
     </div>
 
     <div class="team-card">
-      <div class="team-photo">
-        <div class="team-photo-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
-          <span class="tpp-label">Headshot Coming Soon</span>
-          <span class="tpp-video">Introduction Video</span>
-        </div>
+      <div class="team-photo team-photo-landscape">
+        <img src="anastasiia-poster.jpg" alt="Anastasiia, Eye Atelier">
       </div>
+      <button type="button" class="team-video-cta" data-video="anastasiia-intro.mp4" data-poster="anastasiia-poster.jpg" aria-label="Meet Anastasiia — play introduction video">
+        <span class="glyph">▶</span> Meet Anastasiia
+      </button>
       <div class="team-quote">
         <p class="q-heading">What does exceptional eyewear mean to you?</p>
         <p class="q-answer">Response coming soon.</p>
