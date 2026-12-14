@@ -507,191 +507,9 @@
   .exam-modal { padding: 36px 24px 26px; }
 }
 
-/* ================================================================
-   SEASONAL — FIRE & ICE DECEMBER EDITION (titans page only)
-   To revert in January:
-   1. Delete this entire CSS block.
-   2. Remove class="titans-winter" from <body>.
-   3. Delete the "WINTER TITANS HERO" section and remove the HTML
-      comment wrapper around the "ORIGINAL HERO, PRESERVED FOR
-      JANUARY RESTORE" section right above it (keep its markup,
-      delete only the <!-- and --> lines around it).
-   4. Delete the opening <div class="winter-border-frame"> tag and
-      its <div class="wb-bg">...</div> block (right before "2. ABOUT"),
-      and the matching closing </div> right after the FAQ section
-      closes — everything in between stays exactly as it is, just
-      unwrapped.
-   5. In the About section, delete the "WINTER: TITANS PLAYER PHOTO"
-      block and the "TITANS PARTNER BADGE" block.
-   6. In the Visit section, delete the "WINTER STOREFRONT PHOTO" block,
-      then delete the "ORIGINAL STOREFRONT PHOTO" comment wrapper
-      around the original photo block (keep its markup).
-   ================================================================ */
-:root {
-  --winter-gold: #b9935c;
-  --winter-ice: #bfe3ee;
-  --winter-frost: #f3f8f9;
-  --winter-deep: #0b0b0c;
-  --winter-ink: #14130f;
-  --winter-cream: #f3ead9;
-}
-
-/* Nav: dark/gold to match the new hero */
-body.titans-winter .site-header { background: color-mix(in srgb, var(--winter-deep) 90%, transparent); border-bottom-color: rgba(185,147,92,0.25); }
-body.titans-winter .site-header.scrolled { background: color-mix(in srgb, var(--winter-deep) 97%, transparent); }
-body.titans-winter .wordmark, body.titans-winter .partner-tag { color: var(--winter-frost); }
-body.titans-winter .partner-tag { border-left-color: rgba(243,248,249,0.25); opacity: 0.85; }
-body.titans-winter .nav-back { color: var(--winter-frost); opacity: 0.8; }
-body.titans-winter .nav-phone { color: var(--winter-gold); }
-
-/* -- Winter Titans Hero: Fire & Ice photo + real text/buttons -- */
-.winter-titans-hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.wth-media { position: absolute; inset: 0; z-index: 0; }
-.wth-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
-.wth-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 92% 72% at 50% 84%, rgba(5,4,4,0.8) 0%, rgba(5,4,4,0.52) 42%, rgba(5,4,4,0.18) 68%, transparent 82%); }
-.wth-inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(56px,7vw,84px); text-align: center; color: var(--winter-frost); }
-.wth-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-ice); margin: 0 0 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
-.wth-title { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 7.4vw, 102px); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 22px; text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 14px 46px rgba(0,0,0,0.6); }
-.wth-title em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; color: var(--partner-accent); font-style: normal; }
-.wth-title .ice { color: var(--winter-ice); }
-.wth-sub { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,20px); line-height: 1.6; color: rgba(243,248,249,0.92); margin: 0 auto clamp(32px,4vw,44px); text-shadow: 0 2px 14px rgba(0,0,0,0.55); }
-.wth-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-.wth-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 999px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; transition: all 0.25s ease; border: 1px solid transparent; }
-.wth-btn.primary { background: var(--partner-accent); color: #fff; border-color: var(--partner-accent); }
-.wth-btn.primary:hover { background: var(--partner-accent-deep); }
-.wth-btn.ghost { border-color: rgba(243,248,249,0.45); color: var(--winter-frost); }
-.wth-btn.ghost:hover { background: rgba(243,248,249,0.1); border-color: var(--winter-frost); }
-
-@media (max-width: 720px) {
-  .winter-titans-hero { min-height: 84vh; }
-  .wth-inner { padding: 72px var(--pad) 48px; }
-}
-
-/* -- Photographic holiday background, reused exactly from the
-      homepage (same 3 assets + same technique): one .wb-bg layer
-      (z-index:-1) inside a .winter-border-frame wrapper spanning
-      About through FAQ, with those sections' own background made
-      transparent + inset so the photo shows at the edges. Visit
-      keeps its own dark background unchanged, matching where the
-      3rd image fades to evergreen; FAQ gets a translucent dark
-      glass card over the photo so its text stays readable. -- */
-.winter-border-frame { position: relative; overflow: hidden; z-index: 0; }
-.wb-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.wb-bg img { width: 100%; height: auto; display: block; }
-.wb-bg img:nth-child(1) {
-  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
-  mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
-}
-.wb-bg img:nth-child(2) {
-  margin-top: -140px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
-}
-.wb-bg img:nth-child(3) {
-  margin-top: -140px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
-}
-body.titans-winter {
-  /* Same worst-case measurement as the homepage (branches/ornaments
-     reach up to ~24% of image width at their widest points) */
-  --bg-border-inset: clamp(110px, 25vw, 380px);
-}
-body.titans-winter .about,
-body.titans-winter .offers,
-body.titans-winter .brands,
-body.titans-winter .lens,
-body.titans-winter .kids,
-body.titans-winter .faq {
-  background: transparent;
-}
-body.titans-winter section.block.about,
-body.titans-winter section.block.offers,
-body.titans-winter section.block.brands,
-body.titans-winter section.block.lens,
-body.titans-winter section.block.kids,
-body.titans-winter section.block.faq {
-  padding-left: var(--bg-border-inset);
-  padding-right: var(--bg-border-inset);
-}
-body.titans-winter .faq { border-top-color: rgba(243,248,249,0.16); padding-top: 64px; padding-bottom: 64px; }
-body.titans-winter .faq .block-inner {
-  background: rgba(11,11,12,0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(185,147,92,0.22);
-  border-radius: 16px;
-  padding: clamp(28px,5vw,52px);
-}
-body.titans-winter .faq h2.block-title,
-body.titans-winter .faq-item h3 { color: var(--winter-frost); }
-body.titans-winter .faq-item { border-bottom-color: rgba(243,248,249,0.14); }
-body.titans-winter .faq-item p { color: rgba(243,248,249,0.78); }
-
-/* Footer: match the December homepage's dark/gold treatment */
-body.titans-winter .site-footer { background: var(--winter-ink); border-top: none; }
-body.titans-winter .foot-mark,
-body.titans-winter .foot-col h5,
-body.titans-winter .foot-col a,
-body.titans-winter .foot-col .social-icons a,
-body.titans-winter .foot-bottom { color: var(--winter-cream); }
-body.titans-winter .foot-col a:hover,
-body.titans-winter .foot-col .social-icons a:hover { color: var(--winter-gold); }
-
-@media (max-width: 640px) {
-  /* Keep the photo visible but softly tinted behind each section's
-     own color, at full-bleed width (no side inset) — the decorations
-     stay visible without narrowing the content like the desktop
-     side-border treatment would. */
-  body.titans-winter .about { background: color-mix(in srgb, var(--bg) 86%, transparent); }
-  body.titans-winter .offers { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.titans-winter .brands { background: color-mix(in srgb, var(--bg) 86%, transparent); }
-  body.titans-winter .lens { background: color-mix(in srgb, var(--bg) 86%, transparent); }
-  body.titans-winter .kids { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.titans-winter .faq { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.titans-winter section.block.about,
-  body.titans-winter section.block.offers,
-  body.titans-winter section.block.brands,
-  body.titans-winter section.block.lens,
-  body.titans-winter section.block.kids,
-  body.titans-winter section.block.faq {
-    padding-left: var(--pad);
-    padding-right: var(--pad);
-  }
-}
-
-/* -- Supporting photography: hockey player portrait in the About
-      section -- */
-.about-photo { position: relative; border-radius: 10px; overflow: hidden; margin-top: 26px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.35); }
-.about-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4/3; object-fit: cover; object-position: center 25%; }
-.titans-badge { position: absolute; left: 16px; bottom: 16px; background: rgba(11,11,12,0.76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(185,147,92,0.5); border-radius: 8px; padding: 10px 18px; }
-.titans-badge b { display: block; font-family: 'Bodoni Moda', serif; font-size: 18px; letter-spacing: 0.03em; color: #fff; line-height: 1.1; }
-.titans-badge span { display: block; font-family: 'Jost', sans-serif; font-size: 8.5px; letter-spacing: 0.17em; text-transform: uppercase; color: var(--winter-gold); margin-top: 4px; }
-
-/* -- "Plan your visit": same rich evergreen background, gold accents,
-      and larger winter storefront photo as the homepage's December
-      "Pay a Visit" section -- */
-body.titans-winter .visit { background: #16261d; }
-body.titans-winter .visit .kicker { color: var(--winter-gold); }
-body.titans-winter .visit .kicker::before { background: var(--winter-gold); }
-body.titans-winter .visit-row { border-top-color: rgba(185,147,92,0.22); }
-body.titans-winter .visit-row:last-of-type { border-bottom-color: rgba(185,147,92,0.22); }
-body.titans-winter .map-frame { aspect-ratio: 3/2; border-color: rgba(185,147,92,0.5); box-shadow: 0 50px 100px -25px rgba(0,0,0,0.55); }
-body.titans-winter .map-frame img { filter: none; }
-@media (min-width: 961px) {
-  body.titans-winter .visit-grid { grid-template-columns: 1.85fr 1fr; }
-}
-@media (max-width: 960px) {
-  body.titans-winter .map-frame { aspect-ratio: 3/2; }
-}
-/* ================================================================
-   END SEASONAL — FIRE & ICE DECEMBER EDITION
-   ================================================================ */
 </style>
 </head>
-<!-- SEASONAL: body carries class="titans-winter" for the Fire & Ice
-     December edition — remove the class in January -->
-<body class="titans-winter">
+<body>
 
 <header class="site-header" id="siteHeader">
   <div class="brand-pair">
@@ -704,12 +522,6 @@ body.titans-winter .map-frame img { filter: none; }
   </div>
 </header>
 
-<!-- SEASONAL: ORIGINAL HERO, PRESERVED FOR JANUARY RESTORE.
-     This single HTML comment wraps the entire original hero section.
-     To restore in January: (1) delete the "WINTER TITANS HERO"
-     section below in its entirety, (2) delete ONLY this comment's
-     opening line above and its "END ORIGINAL HERO" closing line
-     below — keep every line in between exactly as-is.
 <section class="hero">
   <div class="hero-bg" role="img" aria-label="Eye Atelier luxury optical boutique interior, dimly lit for a premium feel"></div>
   <div class="hero-scrim"></div>
@@ -725,48 +537,13 @@ body.titans-winter .map-frame img { filter: none; }
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
 </section>
-END ORIGINAL HERO -->
 
-<!-- SEASONAL: WINTER TITANS HERO — remove this entire section in January -->
-<section class="winter-titans-hero" aria-label="Eye Atelier x NJ Titans — Fire and Ice holiday edition">
-  <div class="wth-media" aria-hidden="true">
-    <img src="titans-fire.webp" alt="A hockey net engulfed in fire on an icy rink, representing Eye Atelier's Fire &amp; Ice holiday partnership with NJ Titans Hockey" width="1448" height="1086" loading="eager" fetchpriority="high">
-    <div class="wth-veil"></div>
-  </div>
-  <div class="wth-inner">
-    <p class="wth-eyebrow">Eye Atelier × NJ Titans</p>
-    <h1 class="wth-title">Fire &amp; Ice.<br><span class="ice">Exceptional</span> Vision.</h1>
-    <p class="wth-sub">Proud Optical Partner of NJ Titans Hockey.</p>
-    <div class="wth-actions">
-      <a href="#offers" class="wth-btn primary">View Exclusive Offers</a>
-      <a href="tel:+17326968933" class="wth-btn ghost js-exam-cta">Schedule an Eye Exam</a>
-    </div>
-  </div>
-</section>
-<!-- /SEASONAL -->
-
-<!-- SEASONAL: WINTER PHOTOGRAPHIC BACKGROUND FRAME — remove in
-     January (see instructions at the top of the CSS block above) -->
-<div class="winter-border-frame">
-  <div class="wb-bg" aria-hidden="true">
-    <img src="holiday-bg-1-landscape.webp" alt="" width="1536" height="1024">
-    <img src="holiday-bg-2-ivory.webp" alt="" width="667" height="2000">
-    <img src="holiday-bg-3-evergreen.webp" alt="" width="1024" height="1536">
-  </div>
 <!-- ============================== 2. ABOUT ============================== -->
 <section class="block about" id="about">
   <div class="block-inner about-grid">
     <div>
       <p class="kicker reveal">Welcome</p>
       <h2 class="block-title reveal reveal-1">Welcome Titans <em>players</em>, families &amp; fans.</h2>
-      <!-- SEASONAL: TITANS PLAYER PHOTO — remove in January -->
-      <div class="about-photo reveal reveal-2">
-        <img src="titans-player.webp" alt="NJ Titans hockey player at rinkside, illustrative photo for Eye Atelier's Fire &amp; Ice holiday partnership" width="1448" height="1086" loading="eager">
-        <!-- SEASONAL: TITANS PARTNER BADGE — remove in January -->
-        <div class="titans-badge"><b>NJ Titans</b><span>Official Optical Partner</span></div>
-        <!-- /SEASONAL -->
-      </div>
-      <!-- /SEASONAL -->
     </div>
     <div class="about-copy">
       <p class="reveal reveal-1">Eye Atelier Eyewear is the proud optical partner of the NJ Titans, Middletown Sports Complex, and Sparks Day Camp — we welcome players, coaches, staff, and their families. We bring you the latest in optical fashion, sports eyewear, and brand-name lenses.</p>
@@ -903,22 +680,10 @@ END ORIGINAL HERO -->
     <p class="kicker reveal">Visit Eye Atelier</p>
     <h2 class="block-title reveal reveal-1">Plan your <em>visit</em>.</h2>
     <div class="visit-grid">
-      <!-- SEASONAL: ORIGINAL STOREFRONT PHOTO, PRESERVED FOR JANUARY
-           RESTORE. To restore in January: delete the "WINTER
-           STOREFRONT PHOTO" block below, then delete just this
-           comment's opening line above and the "END ORIGINAL
-           STOREFRONT PHOTO" closing line below.
       <div class="map-frame reveal reveal-1">
         <img src="storefront-exterior.jpg" alt="The Eye Atelier storefront, 3849 US-9, Old Bridge, NJ">
         <span class="visit-map-url">eyeatelier.com</span>
       </div>
-      END ORIGINAL STOREFRONT PHOTO -->
-
-      <!-- SEASONAL: WINTER STOREFRONT PHOTO — remove in January -->
-      <div class="map-frame reveal reveal-1">
-        <img src="visit-winter-2026.webp" alt="The Eye Atelier storefront at The Shoppes at Old Bridge decorated for the holidays, with snow, garland, lit Christmas trees and the illuminated Eye Atelier sign" width="1536" height="1024" loading="eager">
-      </div>
-      <!-- /SEASONAL -->
       <div class="visit-rows reveal reveal-2">
         <div class="visit-row">
           <div class="label">Visit Eye Atelier</div>
@@ -986,8 +751,6 @@ END ORIGINAL HERO -->
     </div>
   </div>
 </section>
-</div>
-<!-- /SEASONAL -->
 
 <!-- ========================== CLOSING CTA ========================== -->
 <section class="block closing">

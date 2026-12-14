@@ -714,234 +714,9 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   .exam-modal { padding: 36px 24px 26px; }
 }
 
-/* ================================================================
-   SEASONAL — DECEMBER HOLIDAY TAKEOVER (homepage only)
-   No hand-drawn illustration in this version by request — colors,
-   the hero photo treatment and real text/buttons only.
-   To revert in January:
-   1. Delete this entire CSS block.
-   2. In the body, delete the "WINTER HERO TAKEOVER" section.
-   3. Remove the HTML comment wrapper around the "ORIGINAL HERO,
-      PRESERVED FOR JANUARY RESTORE" section right above it so that
-      hero renders again (keep the markup inside, delete only the
-      <!-- and --> lines around it).
-   4. Remove class="winter-takeover" from <body>.
-   5. In "Pay a Visit", delete the "WINTER STOREFRONT PHOTO" block
-      and remove the HTML comment wrapper around the "ORIGINAL
-      STOREFRONT PHOTO, PRESERVED FOR JANUARY RESTORE" block the
-      same way (keep its markup, delete only the <!-- and --> lines).
-   6. Delete the opening <div class="winter-border-frame"> tag and
-      the <div class="wb-bg">...</div> block right after it (before
-      "PROMO VIDEO"), and its matching closing </div> right after
-      "Pay a Visit" closes — everything in between stays exactly as
-      it is, just unwrapped.
-
-   (The "Season of Giving" holiday promotion section — offers, FSA/HSA
-   reminder, and Toby's holiday video — was already removed effective
-   January 1, 2027, as a separate, earlier step. holiday-video-2026.mp4
-   and holiday-video-poster.jpg were intentionally left in the repo,
-   unreferenced, for reuse next December.)
-   ================================================================ */
-:root {
-  --winter-gold: #b9935c;
-  --winter-glow: rgba(252, 244, 222, 0.55);
-  --winter-ink: #14130f;
-  --winter-cream: #f3ead9;
-  --winter-evergreen: #16261d;
-}
-
-/* -- Site-wide warmth: ivory-tinted backgrounds, gilded numerals,
-      drop-caps, icons, quote marks and link hovers (--accent/--rule),
-      already used throughout About/Experience/Brands/Reviews/Footer -- */
-body.winter-takeover { --rule: rgba(185,147,92,0.4); --accent: var(--winter-gold); --bg: #f3ead9; --bg-deep: #ead9b8; }
-
-/* -- Nav + mobile menu: dark, gold-trimmed, to match the new hero -- */
-body.winter-takeover .nav { background: rgba(13,12,10,0.88); border-bottom-color: rgba(185,147,92,0.3); }
-body.winter-takeover .nav-links a,
-body.winter-takeover .nav-phone,
-body.winter-takeover .wordmark,
-body.winter-takeover .nav-burger,
-body.winter-takeover .social-icons a { color: var(--winter-cream); }
-body.winter-takeover .wordmark { background: rgba(243,234,217,0.07) !important; }
-body.winter-takeover .nav-phone:hover { color: var(--winter-gold); }
-body.winter-takeover .nav-cta { border-color: #cdae74; color: var(--winter-cream); }
-body.winter-takeover .nav-cta:hover { background: #cdae74; color: var(--winter-ink); }
-body.winter-takeover .mobile-menu { background: var(--winter-ink); }
-body.winter-takeover .mobile-menu .mm-links a { color: var(--winter-cream); border-bottom-color: rgba(243,234,217,0.14); }
-body.winter-takeover .mobile-menu .mm-contact { border-top-color: rgba(243,234,217,0.14); }
-body.winter-takeover .mobile-menu .mm-contact a,
-body.winter-takeover .mobile-menu .mm-contact small,
-body.winter-takeover .mobile-menu .social-icons a { color: var(--winter-cream); }
-
-/* -- Footer: dark bookend to match the hero, with its own garland trim -- */
-body.winter-takeover footer { background: var(--winter-ink); border-top: none; padding-top: 0; }
-body.winter-takeover .foot-inner { padding-top: 48px; }
-body.winter-takeover .foot-col a,
-body.winter-takeover .foot-mark,
-body.winter-takeover .foot-mark small,
-body.winter-takeover .foot-bottom { color: var(--winter-cream); }
-body.winter-takeover .foot-col h5 { color: rgba(243,234,217,0.55); }
-body.winter-takeover .foot-bottom { border-top-color: rgba(243,234,217,0.14); }
-
-/* -- A quiet seam where the dark hero/video hand off to the cream body -- */
-body.winter-takeover .experience-wrap { border-top: 1px solid var(--rule); }
-
-/* -- "Pay a Visit": warm ambient glow (no illustration) -- */
-.visit-wrap { position: relative; overflow: hidden; }
-.visit-wrap::before {
-  content: "";
-  position: absolute; top: -15%; left: 50%; width: 140%; height: 65%;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, var(--winter-glow) 0%, transparent 72%);
-  pointer-events: none; z-index: 0;
-}
-.visit-wrap > .wrap { position: relative; z-index: 1; }
-
-/* -- "Pay a Visit": rich evergreen background + gold accents + the
-      larger winter storefront photo, replacing the section's plain
-      dark/cream-glow look for December -- */
-body.winter-takeover .visit-wrap { background: #16261d; }
-body.winter-takeover .visit-wrap::before { display: none; }
-body.winter-takeover .visit-wrap .section-head { border-color: rgba(185,147,92,0.3); }
-body.winter-takeover .visit-wrap .section-head .num,
-body.winter-takeover .visit-wrap .section-head .tag { color: var(--winter-gold); }
-body.winter-takeover .visit-grid { grid-template-columns: 1.85fr 1fr; }
-body.winter-takeover .info-row { border-top-color: rgba(185,147,92,0.22); }
-body.winter-takeover .info-row:last-of-type { border-bottom-color: rgba(185,147,92,0.22); }
-.visit-map.visit-map-winter { aspect-ratio: 3 / 2; border-color: rgba(185,147,92,0.5); box-shadow: 0 50px 100px -25px rgba(0,0,0,0.55); }
-.visit-map.visit-map-winter img { filter: none; }
-@media (max-width: 960px) {
-  body.winter-takeover .visit-grid { grid-template-columns: 1fr; }
-  .visit-map.visit-map-winter {
-    aspect-ratio: 3 / 2;
-    width: calc(100% + 2 * var(--pad));
-    margin-left: calc(-1 * var(--pad));
-    margin-right: calc(-1 * var(--pad));
-  }
-}
-
-/* -- Winter Hero (December takeover): photo + text/buttons only -- */
-.winter-hero { position: relative; min-height: 94vh; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.winter-hero-media { position: absolute; inset: 0; z-index: 0; }
-.winter-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 38%; }
-.winter-hero-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 72% at 50% 80%, rgba(12,9,5,0.74) 0%, rgba(12,9,5,0.45) 48%, transparent 78%); }
-.winter-hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: clamp(100px,14vw,170px) var(--pad) clamp(50px,7vw,80px); text-align: center; color: var(--winter-cream); }
-.winter-hero-edition { font-family:'Jost',sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(243,234,217,0.55); margin-bottom: 30px; line-height: 1.8; }
-.winter-hero-eyebrow { font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--winter-gold); margin: 0 0 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
-.winter-hero-title { font-family:'Bodoni Moda',serif; font-weight: 400; font-size: clamp(42px, 6.6vw, 94px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 0 22px; text-shadow: 0 4px 24px rgba(0,0,0,0.55); }
-.winter-hero-title em { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; color: var(--winter-gold); }
-.winter-hero-sub { font-family:'Fraunces',serif; font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,20px); line-height: 1.6; color: rgba(243,234,217,0.92); max-width: 48ch; margin: 0 auto clamp(32px,4vw,44px); text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
-.winter-hero-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.winter-hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 17px 38px; background: var(--winter-gold); color: var(--winter-ink); border: 1px solid var(--winter-gold); border-radius: 999px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; transition: background 0.25s ease, color 0.25s ease; }
-.winter-hero-cta:hover { background: transparent; color: var(--winter-gold); }
-.winter-hero-link { display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border: 1px solid rgba(243,234,217,0.45); border-radius: 4px; font-family:'Jost',sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--winter-cream); transition: background 0.2s ease, border-color 0.2s ease; }
-.winter-hero-link:hover { background: rgba(243,234,217,0.1); border-color: var(--winter-cream); }
-
-@media (max-width: 960px) {
-  .winter-hero { min-height: 86vh; }
-  .winter-hero-media img { object-position: 46% 32%; }
-  .winter-hero-inner { padding: 78px var(--pad) 48px; }
-}
-
-/* -- Photographic holiday background (3 approved full-width images,
-      stacked in sequence: landscape, tall ivory, ivory-to-evergreen)
-      running from just below the hero through "Pay a Visit". Sits
-      as a single z-index:-1 layer behind the wrapped sections, which
-      have their own background-color turned transparent so it shows
-      through at the edges, with extra side padding so text stays in
-      the open ivory center. Promo Video and "Pay a Visit" keep their
-      own opaque backgrounds untouched (video dimensions preserved;
-      the ivory-to-evergreen image's own fade is chosen to blend into
-      Visit's existing dark evergreen at the handoff). Combined
-      natural height of the three images (~7438px at 1440px wide)
-      slightly exceeds the wrapped span (~6750px), so the wrapper
-      clips the small remainder — it lands inside the already-dark
-      bottom portion of the third image, right at the top of Visit,
-      so nothing visible is lost. -- */
-.winter-border-frame { position: relative; overflow: hidden; z-index: 0; }
-.wb-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.wb-bg img { width: 100%; height: auto; display: block; }
-.wb-bg img:nth-child(1) {
-  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
-  mask-image: linear-gradient(to bottom, black calc(100% - 140px), transparent 100%);
-}
-.wb-bg img:nth-child(2) {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black calc(100% - 140px), transparent 100%);
-}
-.wb-bg img:nth-child(3) {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, black 140px, black 100%);
-}
-
-body.winter-takeover {
-  /* Measured the worst-case inward branch/ornament reach across all
-     three supplied images (a vw-based value scales correctly at any
-     viewport since the image itself always renders at 100% width):
-     image 1 ~15%, image 2 ~24% (its widest berry/pinecone clusters),
-     image 3 ~22.5%. Using 25vw covers the worst case with a small
-     safety margin so text never touches a branch tip. */
-  --bg-border-inset: clamp(110px, 25vw, 380px);
-}
-body.winter-takeover .experience-wrap,
-body.winter-takeover .brands-strip,
-body.winter-takeover #about,
-body.winter-takeover .areas-wrap,
-body.winter-takeover .kids-wrap,
-body.winter-takeover .network-wrap,
-body.winter-takeover .reviews-wrap {
-  background: transparent;
-}
-body.winter-takeover .experience-wrap,
-body.winter-takeover .brands-strip,
-body.winter-takeover #about,
-body.winter-takeover .areas-wrap,
-body.winter-takeover .kids-inner,
-body.winter-takeover .network-wrap,
-body.winter-takeover .reviews-wrap {
-  padding-left: var(--bg-border-inset);
-  padding-right: var(--bg-border-inset);
-}
-/* "The Atelier" has ample plain clearance from the garland at this
-   point in the image stack, so it can use a narrower inset than the
-   shared worst-case value — giving its two-column copy real room. */
-body.winter-takeover #about {
-  padding-left: clamp(80px, 15vw, 230px);
-  padding-right: clamp(80px, 15vw, 230px);
-}
-
-@media (max-width: 640px) {
-  /* Keep the photo visible but softly tinted behind each section's
-     own color, at full-bleed width (no side inset) — the decorations
-     stay visible without narrowing the content like the desktop
-     side-border treatment would. */
-  body.winter-takeover .experience-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.winter-takeover .brands-strip { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.winter-takeover #about { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.winter-takeover .areas-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.winter-takeover .kids-wrap { background: color-mix(in srgb, #fdfaf2 86%, transparent); }
-  body.winter-takeover .network-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
-  body.winter-takeover .reviews-wrap { background: color-mix(in srgb, var(--bg) 86%, transparent); }
-  body.winter-takeover .experience-wrap,
-  body.winter-takeover .brands-strip,
-  body.winter-takeover #about,
-  body.winter-takeover .areas-wrap,
-  body.winter-takeover .kids-inner,
-  body.winter-takeover .network-wrap,
-  body.winter-takeover .reviews-wrap {
-    padding-left: var(--pad);
-    padding-right: var(--pad);
-  }
-}
-
-/* ================================================================
-   END SEASONAL — DECEMBER HOLIDAY TAKEOVER
-   ================================================================ */
 </style>
 </head>
-<!-- SEASONAL: body carries class="winter-takeover" for the December
-     holiday takeover — remove the class in January -->
-<body class="winter-takeover">
+<body>
 
 <!-- NAV -->
 <nav class="nav">
@@ -987,12 +762,6 @@ body.winter-takeover #about {
   </div>
 </div>
 
-<!-- SEASONAL: ORIGINAL HERO, PRESERVED FOR JANUARY RESTORE.
-     This single HTML comment wraps the entire original hero section.
-     To restore in January: (1) delete the "WINTER HERO TAKEOVER"
-     section below in its entirety, (2) delete ONLY this comment's
-     opening line above and its "END ORIGINAL HERO" closing line
-     below — keep every line in between exactly as-is.
 <section class="hero" id="top">
   <div class="hero-edition">
     Vol. I &nbsp;·&nbsp; No. 01<br>
@@ -1021,34 +790,7 @@ body.winter-takeover #about {
     </div>
   </div>
 </section>
-END ORIGINAL HERO -->
 
-<!-- SEASONAL: WINTER HERO TAKEOVER — remove this entire section in January -->
-<section class="winter-hero" id="top" aria-label="Eye Atelier — holiday 2026">
-  <div class="winter-hero-media" aria-hidden="true">
-    <img src="holiday-hero-2026.webp" alt="Eye Atelier boutique decorated for the holidays, with a lit Christmas tree, garland, gift boxes and a menorah along the eyewear displays" loading="eager" fetchpriority="high" width="1672" height="941">
-    <div class="winter-hero-veil"></div>
-  </div>
-  <div class="winter-hero-inner">
-    <p class="winter-hero-eyebrow">Eye Atelier · Old Bridge, NJ</p>
-    <h1 class="winter-hero-title">A Season to <em>See</em> Beautifully.</h1>
-    <p class="winter-hero-sub">Celebrate the holidays. Discover exceptional gifts. Welcome the New Year in style.</p>
-    <div class="winter-hero-actions">
-      <a href="tel:+17326968933" class="winter-hero-cta js-exam-cta">Schedule an Eye Exam</a>
-      <a href="#brands" class="winter-hero-link">Explore the Collection ↓</a>
-    </div>
-  </div>
-</section>
-<!-- /SEASONAL -->
-
-<!-- SEASONAL: WINTER PHOTOGRAPHIC BACKGROUND FRAME — remove in
-     January (see instructions at the top of the CSS block above) -->
-<div class="winter-border-frame">
-  <div class="wb-bg" aria-hidden="true">
-    <img src="holiday-bg-1-landscape.webp" alt="" width="1536" height="1024">
-    <img src="holiday-bg-2-ivory.webp" alt="" width="667" height="2000">
-    <img src="holiday-bg-3-evergreen.webp" alt="" width="1024" height="1536">
-  </div>
 <!-- PROMO VIDEO -->
 <section class="promo-video-wrap" aria-label="Eye Atelier promotional video">
   <div class="promo-video-tag">Eye Atelier</div>
@@ -1303,22 +1045,10 @@ END ORIGINAL HERO -->
       <div class="tag">Old Bridge · NJ</div>
     </div>
     <div class="visit-grid">
-      <!-- SEASONAL: ORIGINAL STOREFRONT PHOTO, PRESERVED FOR JANUARY
-           RESTORE. To restore in January: delete the "WINTER
-           STOREFRONT PHOTO" block below, then delete just this
-           comment's opening line above and the "END ORIGINAL
-           STOREFRONT PHOTO" closing line below.
       <div class="visit-map">
         <img src="storefront-exterior.jpg" alt="The Eye Atelier storefront at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ">
         <span class="visit-map-url">eyeatelier.com</span>
       </div>
-      END ORIGINAL STOREFRONT PHOTO -->
-
-      <!-- SEASONAL: WINTER STOREFRONT PHOTO — remove in January -->
-      <div class="visit-map visit-map-winter">
-        <img src="visit-winter-2026.webp" alt="The Eye Atelier storefront at The Shoppes at Old Bridge decorated for the holidays, with snow, garland, lit Christmas trees and the illuminated Eye Atelier sign" width="1536" height="1024" loading="lazy">
-      </div>
-      <!-- /SEASONAL -->
 
       <div class="visit-info">
         <div class="info-row">
@@ -1361,8 +1091,6 @@ END ORIGINAL HERO -->
     </div>
   </div>
 </section>
-</div>
-<!-- /SEASONAL -->
 
 <!-- FOOTER -->
 <footer>
