@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Welcome Titans Players, Families & Fans | Eye Atelier</title>
-<meta name="description" content="Eye Atelier welcomes New Jersey Titans players, families, and fans with exclusive in-store offers, luxury eyewear, and expert service in Old Bridge, NJ.">
+<meta name="description" content="Eye Atelier welcomes New Jersey Titans players, families, and fans with exclusive in-store offers, prescription sports eyewear, luxury eyewear, and expert service in Old Bridge, NJ.">
 <link rel="canonical" href="https://www.eyeatelier.com/titans">
 
 <meta property="og:type" content="website">
@@ -49,8 +49,26 @@
     { "@type": "Question", "name": "Do I need an appointment?", "acceptedAnswer": { "@type": "Answer", "text": "Walk-ins are always welcome to browse our collections, receive expert styling, and purchase eyewear. Comprehensive eye exams are available by appointment — call (732) 696-8933 or email LW@EyeAtelier.com to schedule." } },
     { "@type": "Question", "name": "Can family members use these offers?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. These offers are open to Titans players, coaches, staff, and their immediate families — just mention you're with the Titans community when you book or arrive." } },
     { "@type": "Question", "name": "Where are you located?", "acceptedAnswer": { "@type": "Answer", "text": "Eye Atelier is at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ 08857 — a short drive from Middletown Ice World." } },
-    { "@type": "Question", "name": "What brands do you carry?", "acceptedAnswer": { "@type": "Answer", "text": "Our curation includes Cartier, Dita, Lindberg, Matsuda, Akoni, Mykita, Oliver Peoples, Gucci, Saint Laurent, Maui Jim, Ray-Ban, Chanel, and other luxury houses, in both optical and sun." } }
+    { "@type": "Question", "name": "What brands do you carry?", "acceptedAnswer": { "@type": "Answer", "text": "Our curation includes Cartier, Dita, Lindberg, Matsuda, Akoni, Mykita, Oliver Peoples, Gucci, Saint Laurent, Maui Jim, Ray-Ban, Chanel, and other luxury houses, in both optical and sun." } },
+    { "@type": "Question", "name": "Do you make prescription sports goggles for kids?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We fit protective, prescription-ready sports frames for children from brands including Rec Specs, Liberty Sport, Nike, Nike Flexon, Under Armour, and Nano Sport, sized for ages 2-14." } },
+    { "@type": "Question", "name": "Can adults get prescription eyewear for hockey or other sports?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We fit adults with protective frame styles and impact-resistant lenses, including Trivex, suited to hockey and other active sports." } },
+    { "@type": "Question", "name": "What lens is best for athletes?", "acceptedAnswer": { "@type": "Answer", "text": "Trivex is our recommendation for most athletes - it's impact resistant, optically clear, and the lightest lens material we carry. We'll walk you through options based on your sport and prescription." } },
+    { "@type": "Question", "name": "Is prescription sports eyewear available at your Old Bridge, NJ boutique?", "acceptedAnswer": { "@type": "Answer", "text": "Yes - every fitting happens in person at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ 08857. Walk in or call (732) 696-8933 to schedule." } }
   ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Prescription Sports Eyewear Fitting",
+  "name": "Prescription Sports Eyewear for Titans Athletes",
+  "provider": { "@id": "https://www.eyeatelier.com/#store" },
+  "areaServed": { "@type": "City", "name": "Old Bridge, NJ" },
+  "audience": { "@type": "Audience", "audienceType": "Youth and adult athletes" },
+  "description": "Personalized fitting of prescription sports goggles, protective eyewear, and impact-resistant lenses for children and adults, including NJ Titans Hockey players, coaches, staff, and families.",
+  "url": "https://www.eyeatelier.com/titans#sports-eyewear"
 }
 </script>
 
@@ -434,6 +452,20 @@
   .map-frame { position: relative; aspect-ratio: 4/3; overflow: hidden; border: 1px solid rgba(236,231,222,0.2); box-shadow: 0 40px 80px -20px rgba(0,0,0,0.45); align-self: center; }
   .map-frame img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.02); }
   .map-frame .visit-map-url { position: absolute; top: 33%; right: 15%; font-family: 'Jost', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5); white-space: nowrap; }
+
+  /* SPORTS EYEWEAR (SEO) */
+  .sports-eyewear { background: var(--bg-deep); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .sports-intro { font-size: 17px; line-height: 1.75; color: var(--ink-soft); max-width: 66ch; margin-top: 22px; }
+  .sports-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-top: 40px; }
+  @media (min-width: 780px) { .sports-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sports-card { background: var(--card); padding: 30px 28px; }
+  .sports-card h3 { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 19px; margin-bottom: 10px; }
+  .sports-card p { font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sports-card a { color: var(--partner-accent); text-decoration: underline; text-underline-offset: 2px; }
+  .sports-visit-line { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); max-width: 62ch; margin-top: 28px; }
+  .sports-visit-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .sports-faq { margin-top: 44px; }
+  .sports-faq .faq-list { margin-top: 20px; }
 
   /* FAQ */
   .faq { border-top: 1px solid var(--rule); }
@@ -956,6 +988,57 @@ END ORIGINAL HERO -->
           <a class="visit-cta js-exam-cta" href="tel:+17326968933">Schedule an Eye Exam →</a>
         </div>
         <p class="visit-note">Walk-ins are always welcome to browse our collections, receive expert styling, and purchase eyewear. Comprehensive eye exams are available by appointment — call (732) 696&middot;8933 or email <a href="mailto:LW@EyeAtelier.com">LW@EyeAtelier.com</a> to schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7.5 PRESCRIPTION SPORTS EYEWEAR (SEO) ======================= -->
+<section class="block sports-eyewear" id="sports-eyewear">
+  <div class="block-inner">
+    <p class="kicker reveal">Prescription Sports Eyewear</p>
+    <h2 class="block-title reveal reveal-1">Built to keep up with <em>every</em> player.</h2>
+    <p class="sports-intro reveal reveal-1">As the proud optical partner of NJ Titans Hockey, Eye Atelier fits prescription sports eyewear for athletes of every age — from first-time youth skaters to adult weekend players. Whether you need protective sports goggles for the rink, impact-resistant lenses for the field, or everyday prescription sunglasses for practice outdoors, our Old Bridge, NJ boutique handles the fitting from start to finish.</p>
+
+    <div class="sports-grid">
+      <div class="sports-card reveal reveal-1">
+        <h3>Sports Goggles &amp; Protective Eyewear</h3>
+        <p>For young athletes, we carry protective, prescription-ready sports frames from Rec Specs, Liberty Sport, Nike, Nike Flexon, Under Armour, and Nano Sport — built to stay secure during play. Adult athletes are fitted with protective frame styles and impact-resistant lenses suited to their sport.</p>
+      </div>
+      <div class="sports-card reveal reveal-2">
+        <h3>Lenses Built for Athletic Play</h3>
+        <p>Trivex lenses are our go-to recommendation for hockey, lacrosse, and other contact sports — impact resistant, optically clear, and the lightest lens material we offer. Pair them with Crizal anti-reflective coating for rink lights and glare, or Transitions lenses that adapt from indoor rink to outdoor daylight.</p>
+      </div>
+      <div class="sports-card reveal reveal-3">
+        <h3>Personalized Fitting for Athletes</h3>
+        <p>Every athlete's fit starts with a real conversation — your sport, your position, how hard you play. We adjust frames in person so goggles and glasses sit securely under a helmet or face mask, and we follow up after the first few practices to fine-tune the fit.</p>
+      </div>
+      <div class="sports-card reveal reveal-4">
+        <h3>Proud Optical Partner of NJ Titans Hockey</h3>
+        <p>Eye Atelier is the proud optical partner of the NJ Titans, Middletown Sports Complex, and Sparks Day Camp. Titans players, coaches, staff, and their families receive exclusive savings on prescription lenses and frames — <a href="#offers">see our current offers</a>.</p>
+      </div>
+    </div>
+
+    <p class="sports-visit-line reveal reveal-2">Prescription sports eyewear for children and adults is available at our Old Bridge, NJ boutique — <a href="#visit">plan your visit</a> or <a href="tel:+17326968933">call (732) 696&middot;8933</a> to schedule a fitting.</p>
+
+    <div class="sports-faq">
+      <div class="faq-list">
+        <div class="faq-item reveal reveal-1">
+          <h3>Do you make prescription sports goggles for kids?</h3>
+          <p>Yes. We fit protective, prescription-ready sports frames for children from brands including Rec Specs, Liberty Sport, Nike, Nike Flexon, Under Armour, and Nano Sport, sized for ages 2–14.</p>
+        </div>
+        <div class="faq-item reveal reveal-1">
+          <h3>Can adults get prescription eyewear for hockey or other sports?</h3>
+          <p>Yes. We fit adults with protective frame styles and impact-resistant lenses, including Trivex, suited to hockey and other active sports.</p>
+        </div>
+        <div class="faq-item reveal reveal-2">
+          <h3>What lens is best for athletes?</h3>
+          <p>Trivex is our recommendation for most athletes — it's impact resistant, optically clear, and the lightest lens material we carry. We'll walk you through options based on your sport and prescription.</p>
+        </div>
+        <div class="faq-item reveal reveal-2">
+          <h3>Is prescription sports eyewear available at your Old Bridge, NJ boutique?</h3>
+          <p>Yes — every fitting happens in person at The Shoppes at Old Bridge, 3849 US-9, Old Bridge, NJ 08857. Walk in or call (732) 696&middot;8933 to schedule.</p>
+        </div>
       </div>
     </div>
   </div>
