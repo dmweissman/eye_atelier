@@ -459,13 +459,14 @@
   .sports-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-top: 40px; }
   @media (min-width: 780px) { .sports-grid { grid-template-columns: repeat(2, 1fr); } }
   .sports-card { background: var(--card); padding: 30px 28px; }
-  .sports-card h3 { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 19px; margin-bottom: 10px; }
+  .sports-card h3 { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 19px; margin-bottom: 10px; color: var(--partner-accent); }
   .sports-card p { font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .sports-card a { color: var(--partner-accent); text-decoration: underline; text-underline-offset: 2px; }
   .sports-visit-line { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); max-width: 62ch; margin-top: 28px; }
   .sports-visit-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
   .sports-faq { margin-top: 44px; }
   .sports-faq .faq-list { margin-top: 20px; }
+  .sports-faq .faq-item h3 { color: var(--partner-accent); }
 
   /* FAQ */
   .faq { border-top: 1px solid var(--rule); }
@@ -656,9 +657,9 @@ body.titans-winter .faq .block-inner {
   padding: clamp(28px,5vw,52px);
 }
 body.titans-winter .faq h2.block-title,
-body.titans-winter .faq-item h3 { color: var(--winter-frost); }
-body.titans-winter .faq-item { border-bottom-color: rgba(243,248,249,0.14); }
-body.titans-winter .faq-item p { color: rgba(243,248,249,0.78); }
+body.titans-winter .faq .faq-item h3 { color: var(--winter-frost); }
+body.titans-winter .faq .faq-item { border-bottom-color: rgba(243,248,249,0.14); }
+body.titans-winter .faq .faq-item p { color: rgba(243,248,249,0.78); }
 
 /* Footer: match the December homepage's dark/gold treatment */
 body.titans-winter .site-footer { background: var(--winter-ink); border-top: none; }
