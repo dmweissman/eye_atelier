@@ -501,6 +501,16 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   .network-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 34px; }
   .network-logos img { height: 60px; width: auto; display: block; }
 
+  /* LENS TECHNOLOGY */
+  .lens-tech-wrap { background: var(--bg-deep); padding: 44px var(--pad) clamp(60px, 9vw, 110px); border-top: 1px solid var(--rule); }
+  .lens-tech-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .lens-tech-inner .eyebrow { display: block; margin-bottom: 16px; }
+  .lens-tech-tagline { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(16px, 2vw, 19px); color: var(--ink-soft); margin: 0 0 20px; }
+  .lens-tech-title { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(23px, 2.8vw, 30px); letter-spacing: -0.01em; color: var(--ink); margin: 0 0 18px; }
+  .lens-tech-title .reg { font-size: 0.55em; vertical-align: super; }
+  .lens-tech-copy { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 18px; }
+  .lens-tech-note { font-size: 12.5px; letter-spacing: 0.06em; color: var(--muted); }
+
   /* REVIEWS */
   .reviews-wrap { background: var(--bg); padding: clamp(70px, 10vw, 140px) var(--pad); border-top: 1px solid var(--rule); }
   .reviews-inner { max-width: var(--maxw); margin: 0 auto; }
@@ -954,6 +964,7 @@ body.winter-takeover #about,
 body.winter-takeover .areas-wrap,
 body.winter-takeover .kids-wrap,
 body.winter-takeover .network-wrap,
+body.winter-takeover .lens-tech-wrap,
 body.winter-takeover .reviews-wrap {
   background: transparent;
 }
@@ -963,6 +974,7 @@ body.winter-takeover #about,
 body.winter-takeover .areas-wrap,
 body.winter-takeover .kids-inner,
 body.winter-takeover .network-wrap,
+body.winter-takeover .lens-tech-wrap,
 body.winter-takeover .reviews-wrap {
   padding-left: var(--bg-border-inset);
   padding-right: var(--bg-border-inset);
@@ -986,6 +998,7 @@ body.winter-takeover #about {
   body.winter-takeover .areas-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
   body.winter-takeover .kids-wrap { background: color-mix(in srgb, #fdfaf2 86%, transparent); }
   body.winter-takeover .network-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
+  body.winter-takeover .lens-tech-wrap { background: color-mix(in srgb, var(--bg-deep) 86%, transparent); }
   body.winter-takeover .reviews-wrap { background: color-mix(in srgb, var(--bg) 86%, transparent); }
   body.winter-takeover .experience-wrap,
   body.winter-takeover .brands-strip,
@@ -993,6 +1006,7 @@ body.winter-takeover #about {
   body.winter-takeover .areas-wrap,
   body.winter-takeover .kids-inner,
   body.winter-takeover .network-wrap,
+  body.winter-takeover .lens-tech-wrap,
   body.winter-takeover .reviews-wrap {
     padding-left: var(--pad);
     padding-right: var(--pad);
@@ -1350,6 +1364,17 @@ END ORIGINAL HERO -->
       <img src="eyemed-logo.png" alt="EyeMed" loading="lazy">
       <img src="davisvision-logo.png" alt="Davis Vision" loading="lazy">
     </div>
+  </div>
+</section>
+
+<!-- LENS TECHNOLOGY -->
+<section class="lens-tech-wrap" aria-labelledby="lens-tech-heading">
+  <div class="lens-tech-inner">
+    <p class="eyebrow">Premium Lens Technology</p>
+    <p class="lens-tech-tagline">Intelligent Vision. Personally Fitted.</p>
+    <h2 id="lens-tech-heading" class="lens-tech-title">Shamir Autograph Intelligence<span class="reg">®</span></h2>
+    <p class="lens-tech-copy">Discover a new generation of premium progressive lenses developed using artificial intelligence and advanced optical research. Designed around your individual visual needs, Shamir Autograph Intelligence® provides enhanced support for digital devices and smooth transitions between near, intermediate and distance vision.</p>
+    <p class="lens-tech-note">Available at Eye Atelier in Old Bridge, NJ.</p>
   </div>
 </section>
 
